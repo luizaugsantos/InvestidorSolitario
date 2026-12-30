@@ -1,0 +1,389 @@
+{
+  "app": {
+    "name": "InvestidorSolitario",
+    "tagline": "B3 portfolio consolidation",
+    "validatingSession": "Validating session..."
+  },
+  "nav": {
+    "groups": {
+      "analisesVisuais": "Visual Analysis",
+      "configuracoes": "Settings"
+    },
+    "subgroups": {
+      "dadosUpload": "Data & Upload",
+      "dePara": "DE PARA Mappings",
+      "preparacaoDados": "Data Preparation"
+    },
+    "leaves": {
+      "visaoGeral": "Overview",
+      "alocacoes": "Allocations",
+      "liquidez": "Liquidity",
+      "ativosAgregados": "Aggregated Assets",
+      "aportesLucro": "Contributions & Profit",
+      "outrosKpis": "Other KPIs",
+      "arquivosSnapshots": "Files & Snapshots",
+      "transacoes": "Transactions",
+      "pendenciasDePara": "DE PARA Pending",
+      "classificacaoAtivos": "Asset Classification",
+      "instituicoesCorretoras": "Institutions & Brokers",
+      "tiposMovimentacao": "Transaction Types",
+      "regrasLimpeza": "Rules & Cleanup",
+      "consolidacao": "Consolidation",
+      "validacao": "Validation",
+      "serieHistorica": "Historical Series"
+    },
+    "footer": {
+      "guestName": "Local session",
+      "guestSub": "Not signed in",
+      "backup": "Backup",
+      "signOut": "Sign out",
+      "deleteAccount": "Delete account"
+    }
+  },
+  "screens": {
+    "visaoGeral": {
+      "summary": "Consolidated portfolio overview, primary KPIs, and active filter status."
+    },
+    "alocacoes": {
+      "summary": "Portfolio allocation by asset class, subclass, and institution."
+    },
+    "liquidez": {
+      "summary": "Portfolio redemption profile by liquidity bucket (D+2, short term, maturity)."
+    },
+    "ativosAgregados": {
+      "summary": "Consolidated table of held assets with filtering and sorting."
+    },
+    "aportesLucro": {
+      "summary": "Evolution of contributions, acquisition cost, dividends, and cumulative profit."
+    },
+    "outrosKpis": {
+      "summary": "Complementary aggregate indicators: projected income, immediate liquidity, HHI, FGC, and duration."
+    },
+    "arquivosSnapshots": {
+      "summary": "Upload B3 XLSX spreadsheets (positions & transactions) and review snapshots."
+    },
+    "transacoes": {
+      "summary": "Inspect and audit transactions imported via upsert."
+    },
+    "pendenciasDePara": {
+      "summary": "New B3 items awaiting classification in your DE PARA tables."
+    },
+    "classificacaoAtivos": {
+      "summary": "Asset DE PARA mapping by Ticker + Product + Company."
+    },
+    "instituicoesCorretoras": {
+      "summary": "Institutions and brokers DE PARA mapping."
+    },
+    "tiposMovimentacao": {
+      "summary": "Transaction type DE PARA mapping (Type + Movement)."
+    },
+    "regrasLimpeza": {
+      "summary": "Normalization and cleanup rules applied during data preparation."
+    },
+    "consolidacao": {
+      "summary": "Reprocess and consolidate portfolio state from raw imports and DE PARA."
+    },
+    "validacao": {
+      "summary": "Integrity checks, diagnostics, and UI resilience testing."
+    },
+    "serieHistorica": {
+      "summary": "Build and review historical portfolio time series."
+    }
+  },
+  "kpi": {
+    "patrimonio": {
+      "title": "Net Worth",
+      "explain": "Total value of all assets currently held."
+    },
+    "custoAquisicao": {
+      "title": "Acquisition Cost",
+      "explain": "Sum of all purchases."
+    },
+    "aporteLiquido": {
+      "title": "Net Contribution",
+      "explain": "Total purchased minus income received."
+    },
+    "lucroSemRendimentos": {
+      "title": "Profit excl. Income",
+      "explain": "Portfolio value minus total purchased."
+    },
+    "lucroComRendimentos": {
+      "title": "Profit incl. Income",
+      "explain": "Portfolio value plus income received, minus total purchased."
+    },
+    "rendaMensalProjetada": {
+      "title": "Projected Monthly Income",
+      "explain": "FIIs: last dividend times quantity; equities: 12m average."
+    },
+    "liquidezImediata": {
+      "title": "Immediate Liquidity",
+      "explain": "Percentage redeemable within D+2."
+    },
+    "valorImediato": {
+      "title": "Immediate Value",
+      "explain": "Sum of assets redeemable within D+2."
+    },
+    "presoVencimento": {
+      "title": "Locked Until Maturity",
+      "explain": "CDBs without daily liquidity."
+    },
+    "bloqueado": {
+      "title": "Blocked",
+      "explain": "Unavailable quantity times price."
+    },
+    "hhi": {
+      "title": "HHI",
+      "explain": "Sum of squared portfolio weights; lower is better."
+    },
+    "coberturaDespesas": {
+      "title": "Expense Coverage",
+      "explain": "Projected income divided by monthly expenses."
+    },
+    "fgc": {
+      "title": "FGC Coverage",
+      "explain": "CDB exposure within the per-issuer guarantee cap."
+    },
+    "capitalComVoto": {
+      "title": "Voting Capital",
+      "explain": "Common shares plus common fraction of units over total equities."
+    },
+    "duration": {
+      "title": "Duration",
+      "explain": "Average repricing term in years."
+    }
+  },
+  "cards": {
+    "estimate": "estimate",
+    "placeholderBadge": "Ready for data",
+    "noDataTitle": "No data imported yet",
+    "noDataDescription": "Import your B3 spreadsheets in Settings → Data & Upload to consolidate your portfolio here.",
+    "comingInNextModules": "This screen is integrated with the Shell, theme, language, and Design System. Data workflows will be wired in upcoming modules.",
+    "resilienceTitle": "Resilience & diagnostics test",
+    "resilienceSubtitle": "Trigger an intentional error to verify ErrorBoundary, Technical details, and uninterrupted navigation."
+  },
+  "table": {
+    "empty": "No records found.",
+    "pendingCount_one": "{{count}} pending item",
+    "pendingCount_other": "{{count}} pending items"
+  },
+  "filters": {
+    "ariaLabel": "Global filters",
+    "period": "Period",
+    "assetClass": "Class",
+    "institution": "Institution",
+    "liquidity": "Liquidity",
+    "searchPlaceholder": "Filter asset or ticker...",
+    "activeCount_one": "{{count}} active filter",
+    "activeCount_other": "{{count}} active filters",
+    "periods": {
+      "all": "All time",
+      "12m": "Last 12 months",
+      "ytd": "Year to date (YTD)",
+      "6m": "Last 6 months"
+    },
+    "classes": {
+      "all": "All classes",
+      "acoes": "Equities",
+      "fiis": "FIIs",
+      "tesouro": "Treasury Direct",
+      "rf": "Fixed Income"
+    },
+    "institutions": {
+      "all": "All institutions",
+      "xp": "XP Investimentos",
+      "btg": "BTG Pactual",
+      "nu": "NuInvest"
+    },
+    "liquidities": {
+      "all": "Any liquidity",
+      "d2": "Up to D+2",
+      "30d": "Up to 30 days",
+      "vencimento": "At maturity"
+    }
+  },
+  "buttons": {
+    "help": "Help",
+    "close": "Close",
+    "cancel": "Cancel",
+    "back": "Back",
+    "continue": "Continue",
+    "retry": "Try again",
+    "undo": "Undo",
+    "clearFilters": "Clear filters",
+    "goToUpload": "Go to Files & Snapshots",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "resendLink": "Resend link",
+    "resending": "Resending...",
+    "changeEmail": "Change e-mail",
+    "backToLogin": "Back to sign in",
+    "signIn": "Sign in",
+    "signingIn": "Signing in...",
+    "createAccount": "Create account",
+    "creatingAccount": "Creating account...",
+    "demoLogin": "Sign in with Demo Account (1 click)",
+    "preparingDemo": "Preparing demo account...",
+    "confirmDelete": "Confirm deletion",
+    "deleting": "Deleting...",
+    "triggerRenderError": "Simulate screen error",
+    "triggerQueryError": "Simulate query failure",
+    "clearQueryError": "Clear simulated failure",
+    "validateAnswer": "Verify answer",
+    "validating": "Verifying...",
+    "saveNewPassword": "Save new password",
+    "saving": "Saving..."
+  },
+  "auth": {
+    "tabs": {
+      "login": "Sign in",
+      "register": "Create account"
+    },
+    "login": {
+      "title": "Sign in to InvestidorSolitario",
+      "subtitle": "Access your consolidated B3 portfolio.",
+      "keepSignedIn": "Keep me signed in (7 days)",
+      "forgotLink": "Recover password"
+    },
+    "register": {
+      "title": "Create account",
+      "subtitle": "After signing up, we send a confirmation link to your e-mail. Access is unlocked only after confirmation.",
+      "fieldEmail": "1. E-mail",
+      "fieldPhone": "2. Phone",
+      "fieldPassword": "3. Password",
+      "fieldConfirmPassword": "4. Confirm password",
+      "fieldQuestion": "5. Security question",
+      "fieldCustomQuestion": "Your custom question (min. 5 characters)",
+      "fieldAnswer": "6. Answer",
+      "emailPlaceholder": "name@example.com",
+      "phonePlaceholder": "(11) 99999-9999",
+      "passwordPlaceholder": "Min. 8 chars with letter and number",
+      "confirmPlaceholder": "Repeat password",
+      "customQuestionOption": "Custom…",
+      "customQuestionPlaceholder": "e.g., Street name from my childhood",
+      "answerPlaceholder": "Min. 3 characters",
+      "answerHint": "Keep it safe: it is used to recover your password.",
+      "emailInvalidLive": "Invalid e-mail (requires @, domain with dot, TLD ≥ 2 letters, no spaces).",
+      "alreadyRegisteredNotice": "This e-mail is already registered. If not confirmed yet, resend the link; otherwise sign in.",
+      "questions": [
+        "First pet",
+        "City born",
+        "Primary school",
+        "Mother maiden name",
+        "First car model"
+      ]
+    },
+    "pending": {
+      "title": "Confirm your e-mail",
+      "body": "We sent a link to your e-mail. Click it to unlock access.",
+      "validity": "The link is valid for 24 hours. Please also check your spam folder.",
+      "registeredEmailLabel": "Registered e-mail",
+      "resendEmailLabel": "E-mail to resend",
+      "cooldown_one": "Wait {{count}}s to resend.",
+      "cooldown_other": "Wait {{count}}s to resend."
+    },
+    "verify": {
+      "titleInvalid": "Invalid or expired link.",
+      "subtitleInvalid": "We could not validate your confirmation link. Request a new link below.",
+      "titleDefault": "Confirm your e-mail",
+      "subtitleDefault": "We sent a link to your e-mail. Click it to unlock access.",
+      "resendLabel": "E-mail to resend link"
+    }
+  },
+  "recovery": {
+    "title": "Recover password ({{step}}/3)",
+    "subtitle": "Identify with e-mail and phone, verify your security question, and set a new password.",
+    "emailLabel": "E-mail",
+    "phoneLabel": "Registered phone",
+    "demoHintTitle": "Demo account hint:",
+    "demoHintAnswer": "answer",
+    "yourQuestionLabel": "Your security question",
+    "answerLabel": "Answer",
+    "answerPlaceholder": "Enter your answer",
+    "answerValidatedBanner": "Answer verified. Set your new password below.",
+    "newPasswordLabel": "New password",
+    "confirmNewPasswordLabel": "Confirm new password",
+    "verifying": "Verifying..."
+  },
+  "modals": {
+    "deleteAccount": {
+      "title": "Permanently delete account",
+      "warning": "All data will be permanently deleted: user, portfolio, snapshots, transactions, DE PARA mappings, and preferences. This action cannot be undone."
+    }
+  },
+  "toasts": {
+    "emailConfirmed": "E-mail confirmed.",
+    "linkResent": "Confirmation link resent. Please check your inbox.",
+    "demoWelcome": "Welcome to the InvestidorSolitario demo account.",
+    "passwordUpdated": "Password updated successfully. Sign in with your new password.",
+    "accountDeleted": "Account and data permanently deleted.",
+    "backupSoon": "InvestidorSolitario backup will be available in Module 09.",
+    "filtersCleared": "Filters cleared."
+  },
+  "errors": {
+    "loadFail": "Could not load the data.",
+    "screenCrashTitle": "Something went wrong on this screen",
+    "screenCrashDesc": "Navigation remains fully functional. You can try again or choose another screen from the sidebar.",
+    "techDetails": "Technical details",
+    "query": "query/context",
+    "code": "code",
+    "message": "message",
+    "timestamp": "timestamp",
+    "sessionExpired": "Your session expired. Sign in again.",
+    "emailNotConfirmed": "Confirm your e-mail to sign in.",
+    "linkExpired": "Invalid or expired link.",
+    "sendRateLimit": "Too many e-mails sent. Please try again later.",
+    "invalidEmail": "Please enter a valid e-mail address.",
+    "emptyPassword": "Please enter your password.",
+    "invalidPhone": "Please enter a valid phone number (10 or 11 digits).",
+    "weakPassword": "Password must be at least 8 characters with a letter and a number.",
+    "passwordMismatch": "The passwords do not match.",
+    "invalidQuestion": "Custom security question must be at least 5 characters.",
+    "invalidAnswer": "Security answer must be at least 3 characters.",
+    "querySimMessage": "Could not load the data. No secrets, tokens, or service keys are exposed in technical details."
+  },
+  "upload": {
+    "dropzoneHint": "Drag B3 XLSX spreadsheets here or click to select."
+  },
+  "prefs": {
+    "themeLabel": "Theme",
+    "themeSystem": "System",
+    "themeDark": "Dark",
+    "themeLight": "Light",
+    "languageLabel": "Language"
+  },
+  "notes": {
+    "methodologyTitle": "Methodology note",
+    "visaoGeral": "All KPIs and charts strictly respect active global filters. Internal values use integer cents with R$ 0.02 tolerance.",
+    "alocacoes": "Classifications follow your custom DE PARA mappings as the single source of truth.",
+    "liquidez": "Immediate liquidity considers assets redeemable within D+2.",
+    "ativosAgregados": "Quantities: equities and FIIs integers; Treasury 2 decimal places; CDB as reported in file.",
+    "aportesLucro": "Income derives exclusively from transactions mapped as Category = Provento.",
+    "outrosKpis": "Projections display the \"estimate\" badge. HHI equals the sum of squared weights."
+  },
+  "docs": {
+    "title": "Help Center — InvestidorSolitario",
+    "subtitle": "Available with or without login, in the active language and theme. Full guide will be expanded in Module 10.",
+    "sections": [
+      {
+        "id": "about",
+        "title": "What is InvestidorSolitario?",
+        "body": "A web app to import B3 spreadsheets (positions and transactions), consolidate your portfolio with customizable DE PARA mappings, and track results in **Visual Analysis**, **Other KPIs**, and **Settings**."
+      },
+      {
+        "id": "filters",
+        "title": "Global filters",
+        "body": "The filter bar appears only in **Visual Analysis** and affects all charts, tables, alerts, and KPIs. Active filters are highlighted in gold; use **Clear filters** to restore the full view."
+      },
+      {
+        "id": "signup",
+        "title": "Sign up and e-mail verification",
+        "body": "After clicking **Create account**, we send a link valid for 24 hours. If you do not receive it, use **Resend link** after the 60-second cooldown or open **Help** anytime."
+      },
+      {
+        "id": "privacy",
+        "title": "Security, theme, and language",
+        "body": "The **Theme** and **Language** selectors work without login. B3 data, DE PARA values, and your security question are never translated, and **Technical details** never expose passwords or tokens."
+      }
+    ]
+  }
+}

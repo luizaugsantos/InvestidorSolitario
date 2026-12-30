@@ -1,0 +1,135 @@
+/* ==========================================================================
+   InvestidorSolitario — Design System Tokens (§7)
+   ========================================================================== */
+
+:root {
+  /* Tipografia */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Espaçamento & Raios */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --sidebar-width: 276px;
+  --header-height: 60px;
+
+  /* Transições */
+  --transition-fast: 140ms ease;
+  --transition-base: 200ms ease;
+
+  /* Z-index */
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-sidebar: 40;
+  --z-scrim: 35;
+  --z-popover: 50;
+  --z-drawer: 60;
+  --z-modal: 70;
+  --z-toast: 80;
+}
+
+/* Tema Escuro (padrão) */
+:root,
+[data-theme='dark'] {
+  --bg-0: #05100c;
+  --bg-1: #081711;
+  --surface-1: #0d211a;
+  --surface-2: #122b22;
+  --surface-3: #17372b;
+  --line-1: #1e4034;
+  --line-2: #2c5c49;
+
+  --text-1: #e9f6ef;
+  --text-2: #9bbcae;
+  --text-3: #7ea393; /* AA sobre #0d211a e #05100c */
+
+  /* Acentos */
+  --c1: #22c55e; /* esmeralda: ganho / Ações / primário */
+  --c1-contrast: #04150c;
+  --c1-bg: rgba(34, 197, 94, 0.14);
+
+  --c2: #f5b731; /* dourado: Tesouro / alerta / filtro ativo */
+  --c2-contrast: #1a1202;
+  --c2-bg: rgba(245, 183, 49, 0.16);
+
+  --c3: #38bdf8; /* ciano: RF / info */
+  --c3-bg: rgba(56, 189, 248, 0.14);
+
+  --c4: #a78bfa; /* violeta: FIIs */
+  --c4-bg: rgba(167, 139, 250, 0.15);
+
+  --c5: #fb7185; /* coral: perda / destrutivo */
+  --c5-contrast: #1b0509;
+  --c5-bg: rgba(251, 113, 133, 0.15);
+
+  --c6: #a3e635; /* lima */
+  --c7: #fb923c; /* laranja */
+  --c8: #2dd4bf; /* teal */
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.56);
+  --scrim: rgba(2, 10, 7, 0.72);
+  --focus-ring: 0 0 0 3px rgba(34, 197, 94, 0.42);
+}
+
+/* Tema Claro */
+[data-theme='light'] {
+  --bg-0: #f3efe6;
+  --bg-1: #eae5d9;
+  --surface-1: #fffdf8;
+  --surface-2: #f6f2e9;
+  --surface-3: #ede7da;
+  --line-1: #e0d8c6;
+  --line-2: #c9bfa8;
+
+  --text-1: #14231c;
+  --text-2: #4a5e53;
+  --text-3: #5b6f63;
+
+  /* Acentos ajustados para contraste AA em superfícies claras */
+  --c1: #0e7a42;
+  --c1-contrast: #ffffff;
+  --c1-bg: rgba(14, 122, 66, 0.12);
+
+  --c2: #9a5808;
+  --c2-contrast: #ffffff;
+  --c2-bg: rgba(180, 105, 14, 0.14);
+
+  --c3: #0369a1;
+  --c3-bg: rgba(3, 105, 161, 0.12);
+
+  --c4: #6d28d9;
+  --c4-bg: rgba(109, 40, 217, 0.12);
+
+  --c5: #be123c;
+  --c5-contrast: #ffffff;
+  --c5-bg: rgba(190, 18, 60, 0.12);
+
+  --c6: #4d7c0f;
+  --c7: #c2410c;
+  --c8: #0f766e;
+
+  --shadow-sm: 0 2px 8px rgba(20, 35, 28, 0.06);
+  --shadow-md: 0 10px 28px rgba(20, 35, 28, 0.1);
+  --shadow-lg: 0 20px 48px rgba(20, 35, 28, 0.16);
+  --scrim: rgba(20, 35, 28, 0.45);
+  --focus-ring: 0 0 0 3px rgba(14, 122, 66, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

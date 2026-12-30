@@ -1,0 +1,139 @@
+{
+  "title": "Ajuda — InvestidorSolitario",
+  "searchPlaceholder": "Buscar na ajuda...",
+  "tocLabel": "Sumário",
+  "emptySearch": "Nenhum tópico encontrado para a busca.",
+  "sections": [
+    {
+      "id": "o-que-e",
+      "title": "O que é",
+      "paragraphs": [
+        "O **InvestidorSolitario** mostra **sua carteira da B3** em gráficos e números. Você carrega os arquivos da B3 e acompanha tudo."
+      ]
+    },
+    {
+      "id": "comecar",
+      "title": "Começar",
+      "paragraphs": [
+        "1. Toque em **Criar conta**.",
+        "2. Preencha **E-mail**, **Telefone**, **Senha**, **Confirmação de senha**, **Pergunta de segurança** e **Resposta**.",
+        "3. Abra seu e-mail e **clique no link** que enviamos.",
+        "4. Pronto: o acesso é **liberado**.",
+        "**Sem clicar no link, você não entra.** O link vale por **24 horas**. Olhe também o **spam**.",
+        "Não chegou? Use **Reenviar link** (espere **60 segundos** entre tentativas).",
+        "Para testar rápido, use **Entrar com Conta Demo (1 clique)** — ela já está confirmada."
+      ]
+    },
+    {
+      "id": "entrar-e-sair",
+      "title": "Entrar e sair",
+      "paragraphs": [
+        "• **Entrar**: e-mail e senha.",
+        "• Se aparecer **Confirme seu e-mail para entrar.**, clique no link recebido ou use **Reenviar link**.",
+        "• Marque **Manter conectado (7 dias)** para ficar logado por **7 dias**.",
+        "• Sem marcar, a sessão cai após **30 minutos parado**.",
+        "• Se aparecer **Sua sessão expirou. Entre novamente.**, entre de novo. É normal.",
+        "• **Sair** encerra na hora."
+      ]
+    },
+    {
+      "id": "esqueci-a-senha",
+      "title": "Esqueci a senha",
+      "paragraphs": [
+        "1. Toque em **Recuperar senha**.",
+        "2. Digite o **E-mail** e o **Telefone** do cadastro.",
+        "3. Responda a **pergunta de segurança**.",
+        "4. Crie a **nova senha** e confirme."
+      ]
+    },
+    {
+      "id": "tema-e-idioma",
+      "title": "Tema e idioma",
+      "paragraphs": [
+        "No alto da tela: **Tema** (**Claro**, **Escuro**, **Sistema**) e **Idioma** (**PT-BR**, **EN-US**, **ES**). Funciona **antes de entrar**."
+      ]
+    },
+    {
+      "id": "carregar-arquivos",
+      "title": "Carregar arquivos",
+      "paragraphs": [
+        "Vá em **Configurações › Dados e Upload › Arquivos & Snapshots**. Toque em **Selecionar arquivos** e depois em **Importar**.",
+        "• **Posição**: o arquivo novo **substitui tudo**. Se já houver dados, eles são **apagados** e o arquivo entra inteiro.",
+        "• **Movimentações**: o arquivo novo **se junta** ao que existe. Linha com a mesma chave é **atualizada**; linha nova é **adicionada**.",
+        "• A chave é **Entrada/Saída + Data + Movimentação + Produto + Instituição**.",
+        "• Pode escolher **vários arquivos** de movimentação de uma vez.",
+        "• Antes de importar, a tela mostra o que vai acontecer: **Substituir**, **novos** e **a atualizar**.",
+        "Cada carga de posição cria um **Snapshot** (foto da carteira naquele dia)."
+      ]
+    },
+    {
+      "id": "filtros",
+      "title": "Filtros",
+      "paragraphs": [
+        "A **barra de filtros** fica no topo das telas de análise. Escolha **Ano**, **Mês**, **Corretora**, **Ticker**, **Classe**, **Setor** ou **Categoria**.",
+        "• Filtro ligado aparece em **amarelo**.",
+        "• **Todos os números e gráficos mudam** junto.",
+        "• **Limpar todos** volta ao total.",
+        "• Os filtros **continuam** quando você troca de tela."
+      ]
+    },
+    {
+      "id": "analises-visuais",
+      "title": "Análises Visuais",
+      "paragraphs": [
+        "• **Visão Geral**: números principais, o gráfico **Evolução patrimonial**, o **Distribuição por classe**, **Favoritos**, **Alertas** e **Maiores posições**.",
+        "• **Alocações**: quanto você tem por classe, setor, tipo, corretora e indexador. Em **Alvos e desvio** você define a **meta** e vê o quanto falta.",
+        "• **Liquidez**: o que dá para resgatar rápido e o que fica **preso no vencimento**. Marque **Liquidez diária** nos CDBs que têm.",
+        "• **Ativos Agregados**: sua lista de ativos, com **PM**, preço, valor e peso. Clique numa linha para ver os **detalhes**.",
+        "• **Aportes & Lucro**: quanto você **comprou**, quanto **recebeu** e quanto **lucrou**.",
+        "• **Outros KPIs**: só números, sem gráficos. Mude as **Premissas** no topo para simular."
+      ]
+    },
+    {
+      "id": "configuracoes",
+      "title": "Configurações",
+      "paragraphs": [
+        "• **Transações**: veja, crie, edite e apague lançamentos.",
+        "• **Pendências DE PARA**: itens que o app não reconheceu. Toque em **Classificar agora**.",
+        "• **De Para**: seus apelidos e regras. **Ativos** (Ticker, Produto, Empresa), **Instituições** e **Tipos de Movimentação**. Ao **Importar**, o que já existe é **atualizado**; o que é novo é **adicionado**.",
+        "• **Preparação de Dados**: como os arquivos foram lidos, o que foi somado e o que precisa de revisão."
+      ]
+    },
+    {
+      "id": "limpar-e-excluir",
+      "title": "Limpar e excluir",
+      "paragraphs": [
+        "Em **Arquivos & Snapshots**: **Limpar carteira**, **Limpar transações** ou **Limpar tudo**. Sempre pede confirmação e preserva **De Para** e preferências.",
+        "**Excluir conta** apaga **tudo, para sempre**. Não tem volta."
+      ]
+    },
+    {
+      "id": "backup",
+      "title": "Backup",
+      "paragraphs": [
+        "**Backup JSON** salva um arquivo com seus dados. **Importar backup** devolve esses dados."
+      ]
+    },
+    {
+      "id": "quando-da-erro",
+      "title": "Quando dá erro",
+      "paragraphs": [
+        "Aparece **Não foi possível carregar os dados.**",
+        "Abra **Detalhes técnicos** para ver **qual consulta falhou**, o **código** e a **mensagem**. Use **Copiar detalhes** para pedir ajuda e **Tentar novamente** para repetir."
+      ]
+    },
+    {
+      "id": "duvidas-rapidas",
+      "title": "Dúvidas rápidas",
+      "paragraphs": [
+        "• **Não recebi o e-mail.** Olhe o **spam**. Espere **60 segundos** e use **Reenviar link**.",
+        "• **O link não funciona.** Ele vale **24 horas**. Peça outro em **Reenviar link**.",
+        "• **Sumiu um ativo?** A posição nova **substitui** a antiga.",
+        "• **Duplicou lançamento?** Não duplica: a mesma chave é **atualizada**.",
+        "• **Por que o PM não muda com o ano?** O **PM** usa **todo o histórico**, para ficar correto.",
+        "• **Ficou fora do ar?** O plano gratuito do banco **pausa após alguns dias sem uso**. Reative no painel.",
+        "• **Cripto?** Não faz parte do app."
+      ]
+    }
+  ]
+}

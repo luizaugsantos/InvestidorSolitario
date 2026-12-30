@@ -1,0 +1,103 @@
+{
+  "title": "Help — InvestidorSolitario",
+  "searchPlaceholder": "Search help...",
+  "tocLabel": "Contents",
+  "emptySearch": "No help topics matched your search.",
+  "sections": [
+    {
+      "id": "o-que-e",
+      "title": "What it is",
+      "paragraphs": [
+        "**InvestidorSolitario** shows **your B3 portfolio** in charts and numbers. Upload your B3 spreadsheets and track everything."
+      ]
+    },
+    {
+      "id": "comecar",
+      "title": "Getting started",
+      "paragraphs": [
+        "1. Click **Create account**.",
+        "2. Fill in **E-mail**, **Phone**, **Password**, **Confirm password**, **Security question**, and **Answer**.",
+        "3. Open your e-mail and **click the link** we sent.",
+        "4. Done: access is **unlocked**.",
+        "**Without clicking the link, you cannot sign in.** The link is valid for **24 hours**. Check your **spam** folder too.",
+        "Didn't arrive? Use **Resend link** (wait **60 seconds** between attempts).",
+        "To test quickly, click **Sign in with Demo Account (1 click)** — it is already confirmed."
+      ]
+    },
+    {
+      "id": "entrar-e-sair",
+      "title": "Sign in and sign out",
+      "paragraphs": [
+        "• **Sign in**: e-mail and password.",
+        "• If you see **Confirm your e-mail to sign in.**, click the link in your e-mail or use **Resend link**.",
+        "• Check **Keep me signed in (7 days)** to stay signed in for **7 days**.",
+        "• Without it, your session expires after **30 minutes idle**.",
+        "• If you see **Your session expired. Sign in again.**, just sign in again.",
+        "• **Sign out** ends your session immediately."
+      ]
+    },
+    {
+      "id": "esqueci-a-senha",
+      "title": "Forgot password",
+      "paragraphs": [
+        "1. Click **Recover password**.",
+        "2. Enter your registered **E-mail** and **Phone**.",
+        "3. Answer your **security question**.",
+        "4. Create and confirm your **new password**."
+      ]
+    },
+    {
+      "id": "tema-e-idioma",
+      "title": "Theme and language",
+      "paragraphs": [
+        "At the top: **Theme** (**Light**, **Dark**, **System**) and **Language** (**PT-BR**, **EN-US**, **ES**). Works **before signing in**."
+      ]
+    },
+    {
+      "id": "carregar-arquivos",
+      "title": "Upload files",
+      "paragraphs": [
+        "Go to **Settings › Data & Upload › Files & Snapshots**. Select your files and click **Import**.",
+        "• **Positions**: the new file **replaces everything** atomically and creates a **Snapshot**.",
+        "• **Transactions**: the new file **merges** by the 5-field key (updates existing, adds new).",
+        "• You can upload **multiple files** at once with preview diagnostics."
+      ]
+    },
+    {
+      "id": "filtros",
+      "title": "Filters",
+      "paragraphs": [
+        "The **filter bar** stays at the top of **Visual Analysis**. Active filters show in **amber** and affect **every number and chart**.",
+        "Use **Clear filters** to return to the full portfolio."
+      ]
+    },
+    {
+      "id": "analises-visuais",
+      "title": "Visual Analysis",
+      "paragraphs": [
+        "• **Overview**: main KPIs, evolution chart, class donut, favorites, alerts, and top positions.",
+        "• **Allocations**: class, sector, broker, indexer, and editable targets.",
+        "• **Liquidity**: immediate vs maturity buckets and daily liquidity toggles for CDBs.",
+        "• **Aggregated Assets**: consolidated list with average price (PM). Click a row for details.",
+        "• **Contributions & Profit**: purchases, income, profit identity, and monthly bars.",
+        "• **Other KPIs**: cards only, no charts, with live editable assumptions."
+      ]
+    },
+    {
+      "id": "quando-da-erro",
+      "title": "When an error happens",
+      "paragraphs": [
+        "You will see **Could not load the data.** Open **Technical details** to see the query, code, and message. Use **Copy details** or **Try again**."
+      ]
+    },
+    {
+      "id": "duvidas-rapidas",
+      "title": "Quick FAQ",
+      "paragraphs": [
+        "• **No e-mail?** Check spam, wait **60 seconds**, and click **Resend link**.",
+        "• **Why doesn't PM change by year?** **PM** uses your **full history** to stay accurate.",
+        "• **Crypto?** Not supported."
+      ]
+    }
+  ]
+}

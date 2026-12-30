@@ -1,0 +1,308 @@
+import {
+  ChevronDown,
+  ChevronRight,
+  Download,
+  HelpCircle,
+  LogOut,
+  Menu,
+  Trash2,
+  X,
+} from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { useAuthStore } from '../data/authStore'
+import {
+  AUTH_ROUTES,
+  CONFIG_SUBGROUPS,
+  VISUAL_ANALYSIS_ITEMS,
+  findNavLeafByPath,
+} from '../data/navigation'
+import { usePortfolioStore } from '../data/portfolioStore'
+import { useUiStore } from '../data/stores'
+import { AssetDrawer } from './AssetDrawer'
+import { DeleteAccountModal } from './DeleteAccountModal'
+import { ErrorBoundary } from './ErrorBoundary'
+import { GlobalFilterBar } from './GlobalFilterBar'
+import { PreferencesControls } from './PreferencesControls'
+
+export function AppShell() {
+  const { t } = useTranslation()
+  const location = useLocation()
+  const navigate = useNavigate()
+
+  const sidebarOpen = useUiStore((s) => s.sidebarOpen)
+  const setSidebarOpen = useUiStore((s) => s.setSidebarOpen)
+  const openHelp = useUiStore((s) => s.openHelp)
+  const pendingDeParaCount = useUiStore((s) => s.pendingDeParaCount)
+  const pushToast = useUiStore((s) => s.pushToast)
+
+  const authUser = useAuthStore((s) => s.user)
+  const authProfile = useAuthStore((s) => s.profile)
+  const logout = useAuthStore((s) => s.logout)
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false)
+
+  const loadedForUserId = usePortfolioStore((s) => s.loadedForUserId)
+  const loadForUser = usePortfolioStore((s) => s.loadForUser)
+  const clearOnLogout = usePortfolioStore((s) => s.clearOnLogout)
+
+  useEffect(() => {
+    if (authUser?.id && loadedForUserId !== authUser.id) {
+      void loadForUser(authUser.id)
+    }
+  }, [authUser?.id, loadedForUserId, loadForUser])
+
+  const displayName =
+    authProfile?.col_nome || authUser?.email?.split('@')[0] || t('nav.footer.guestName')
+  const displaySub = authProfile?.col_email || authUser?.email || t('nav.footer.guestSub')
+  const initials =
+    displayName
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((p) => p[0]?.toUpperCase() ?? '')
+      .join('') || 'IS'
+
+  const [visualExpanded, setVisualExpanded] = useState(true)
+  const [configExpanded, setConfigExpanded] = useState(true)
+  const [openSubgroups, setOpenSubgroups] = useState<Record<string, boolean>>({
+    'dados-upload': true,
+    'de-para': true,
+    'preparacao-dados': true,
+  })
+
+  const currentLeaf = findNavLeafByPath(location.pathname)
+  const showFilterBar = currentLeaf?.section === 'visual'
+
+  useEffect(() => {
+    setSidebarOpen(false)
+  }, [location.pathname, setSidebarOpen])
+
+  useEffect(() => {
+    if (!sidebarOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSidebarOpen(false)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [sidebarOpen, setSidebarOpen])
+
+  const toggleSubgroup = (id: string) => {
+    setOpenSubgroups((prev) => ({ ...prev, [id]: !prev[id] }))
+  }
+
+  return (
+    <div className="app-shell">
+      <div
+        className={`sidebar-scrim${sidebarOpen ? ' open' : ''}`}
+        onClick={() => setSidebarOpen(false)}
+        aria-hidden="true"
+      />
+
+      <aside className={`sidebar${sidebarOpen ? ' open' : ''}`} aria-label={t('app.name')}>
+        <div className="sidebar-brand">
+          <div className="brand-mark">
+            <span className="brand-dot" aria-hidden="true">
+              IS
+            </span>
+            <span>{t('app.name')}</span>
+          </div>
+          <button
+            type="button"
+            className="btn btn-ghost btn-icon sidebar-close-btn"
+            onClick={() => setSidebarOpen(false)}
+            aria-label={t('buttons.closeMenu')}
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <nav className="sidebar-nav">
+          <div className="nav-group">
+            <button
+              type="button"
+              className="nav-group-btn"
+              onClick={() => setVisualExpanded((v) => !v)}
+              aria-expanded={visualExpanded}
+            >
+              <span>{t('nav.groups.analisesVisuais')}</span>
+              {visualExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+            </button>
+
+            {visualExpanded
+              ? VISUAL_ANALYSIS_ITEMS.map((item) => (
+                  <NavLink
+                    key={item.id}
+                    to={item.path}
+                    className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+                  >
+                    <span className="nav-link-inner">
+                      <span className="nav-link-label">{t(item.labelKey)}</span>
+                    </span>
+                  </NavLink>
+                ))
+              : null}
+          </div>
+
+          <div className="nav-group">
+            <button
+              type="button"
+              className="nav-group-btn"
+              onClick={() => setConfigExpanded((v) => !v)}
+              aria-expanded={configExpanded}
+            >
+              <span>{t('nav.groups.configuracoes')}</span>
+              {configExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+            </button>
+
+            {configExpanded
+              ? CONFIG_SUBGROUPS.map((subgroup) => {
+                  const isOpen = openSubgroups[subgroup.id] ?? true
+                  return (
+                    <div key={subgroup.id} className="nav-subgroup">
+                      <button
+                        type="button"
+                        className="nav-subgroup-btn"
+                        onClick={() => toggleSubgroup(subgroup.id)}
+                        aria-expanded={isOpen}
+                      >
+                        <span>{t(subgroup.labelKey)}</span>
+                        {isOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+                      </button>
+
+                      {isOpen
+                        ? subgroup.items.map((item) => (
+                            <NavLink
+                              key={item.id}
+                              to={item.path}
+                              className={({ isActive }) =>
+                                `nav-link${isActive ? ' active' : ''}`
+                              }
+                            >
+                              <span className="nav-link-inner">
+                                <span className="nav-link-label">{t(item.labelKey)}</span>
+                              </span>
+                              {item.showPendingBadge && pendingDeParaCount > 0 ? (
+                                <span
+                                  className="badge badge-warning"
+                                  aria-label={t('table.pendingCount', {
+                                    count: pendingDeParaCount,
+                                  })}
+                                >
+                                  {pendingDeParaCount}
+                                </span>
+                              ) : null}
+                            </NavLink>
+                          ))
+                        : null}
+                    </div>
+                  )
+                })
+              : null}
+          </div>
+        </nav>
+
+        <footer className="sidebar-footer">
+          <div className="sidebar-user">
+            <div className="sidebar-avatar" aria-hidden="true">
+              {initials}
+            </div>
+            <div className="sidebar-user-meta">
+              <span className="sidebar-user-name">{displayName}</span>
+              <span className="sidebar-user-sub">{displaySub}</span>
+            </div>
+          </div>
+
+          <div className="sidebar-footer-actions">
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => pushToast({ message: t('toasts.backupSoon') })}
+            >
+              <Download size={13} aria-hidden="true" />
+              {t('nav.footer.backup')}
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => {
+                clearOnLogout()
+                void logout(false).then(() => navigate(AUTH_ROUTES.login, { replace: true }))
+              }}
+            >
+              <LogOut size={13} aria-hidden="true" />
+              {t('nav.footer.signOut')}
+            </button>
+          </div>
+
+          <button
+            type="button"
+            className="btn btn-sm btn-danger"
+            onClick={() => setDeleteModalOpen(true)}
+          >
+            <Trash2 size={13} aria-hidden="true" />
+            {t('nav.footer.deleteAccount')}
+          </button>
+        </footer>
+      </aside>
+
+      <div className="app-main">
+        <header className="app-header">
+          <div className="header-left">
+            <button
+              type="button"
+              className="btn btn-ghost btn-icon mobile-menu-btn"
+              onClick={() => setSidebarOpen(true)}
+              aria-label={t('buttons.openMenu')}
+            >
+              <Menu size={20} />
+            </button>
+
+            <div className="header-titles">
+              <nav className="breadcrumb" aria-label="Breadcrumb">
+                <span>{currentLeaf ? t(currentLeaf.groupLabelKey) : t('app.name')}</span>
+                {currentLeaf?.subgroupLabelKey ? (
+                  <>
+                    <span aria-hidden="true">/</span>
+                    <span>{t(currentLeaf.subgroupLabelKey)}</span>
+                  </>
+                ) : null}
+                {currentLeaf ? (
+                  <>
+                    <span aria-hidden="true">/</span>
+                    <span>{t(currentLeaf.labelKey)}</span>
+                  </>
+                ) : null}
+              </nav>
+              <h1 className="header-page-title">
+                {currentLeaf ? t(currentLeaf.labelKey) : t('app.name')}
+              </h1>
+            </div>
+          </div>
+
+          <div className="header-actions">
+            <button type="button" className="btn btn-sm" onClick={openHelp}>
+              <HelpCircle size={15} aria-hidden="true" />
+              <span className="btn-label-hide-sm">{t('buttons.help')}</span>
+            </button>
+
+            <PreferencesControls />
+          </div>
+        </header>
+
+        {showFilterBar ? <GlobalFilterBar /> : null}
+
+        <main className="app-content">
+          <ErrorBoundary key={location.pathname} resetKey={location.pathname}>
+            <Outlet />
+          </ErrorBoundary>
+        </main>
+      </div>
+
+      <AssetDrawer />
+      <DeleteAccountModal open={deleteModalOpen} onClose={() => setDeleteModalOpen(false)} />
+    </div>
+  )
+}

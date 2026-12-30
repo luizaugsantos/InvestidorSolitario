@@ -1,0 +1,389 @@
+{
+  "app": {
+    "name": "InvestidorSolitario",
+    "tagline": "Consolidación de cartera B3",
+    "validatingSession": "Validando sesión..."
+  },
+  "nav": {
+    "groups": {
+      "analisesVisuais": "Análisis Visuales",
+      "configuracoes": "Configuración"
+    },
+    "subgroups": {
+      "dadosUpload": "Datos y Carga",
+      "dePara": "Mapeos DE PARA",
+      "preparacaoDados": "Preparación de Datos"
+    },
+    "leaves": {
+      "visaoGeral": "Visión General",
+      "alocacoes": "Asignaciones",
+      "liquidez": "Liquidez",
+      "ativosAgregados": "Activos Agregados",
+      "aportesLucro": "Aportes y Ganancia",
+      "outrosKpis": "Otros KPIs",
+      "arquivosSnapshots": "Archivos y Snapshots",
+      "transacoes": "Transacciones",
+      "pendenciasDePara": "Pendientes DE PARA",
+      "classificacaoAtivos": "Clasificación de Activos",
+      "instituicoesCorretoras": "Instituciones y Corredoras",
+      "tiposMovimentacao": "Tipos de Movimiento",
+      "regrasLimpeza": "Reglas y Limpieza",
+      "consolidacao": "Consolidación",
+      "validacao": "Validación",
+      "serieHistorica": "Serie Histórica"
+    },
+    "footer": {
+      "guestName": "Sesión local",
+      "guestSub": "Sin usuario autenticado",
+      "backup": "Respaldo",
+      "signOut": "Salir",
+      "deleteAccount": "Eliminar cuenta"
+    }
+  },
+  "screens": {
+    "visaoGeral": {
+      "summary": "Panorama consolidado de la cartera, indicadores principales y estado de filtros."
+    },
+    "alocacoes": {
+      "summary": "Distribución del patrimonio por clase de activo, subclase e institución."
+    },
+    "liquidez": {
+      "summary": "Perfil de rescate de la cartera por horizonte de liquidez (D+2, corto plazo y vencimiento)."
+    },
+    "ativosAgregados": {
+      "summary": "Tabla consolidada de activos en cartera con filtros y ordenación."
+    },
+    "aportesLucro": {
+      "summary": "Evolución de aportes, costo de adquisición, rendimientos y ganancia acumulada."
+    },
+    "outrosKpis": {
+      "summary": "Indicadores agregados complementarios: renta proyectada, liquidez inmediata, HHI, FGC y duration."
+    },
+    "arquivosSnapshots": {
+      "summary": "Carga de planillas XLSX de B3 (posición y movimientos) e historial de snapshots."
+    },
+    "transacoes": {
+      "summary": "Consulta y auditoría de movimientos importados vía upsert."
+    },
+    "pendenciasDePara": {
+      "summary": "Elementos nuevos de B3 esperando clasificación en el DE PARA del usuario."
+    },
+    "classificacaoAtivos": {
+      "summary": "Mapeo DE PARA de activos por Ticker + Producto + Empresa."
+    },
+    "instituicoesCorretoras": {
+      "summary": "Mapeo DE PARA de instituciones y corredoras."
+    },
+    "tiposMovimentacao": {
+      "summary": "Mapeo DE PARA de tipos de movimiento (Tipo + Movimiento)."
+    },
+    "regrasLimpeza": {
+      "summary": "Reglas de normalización y limpieza aplicadas en la preparación de datos."
+    },
+    "consolidacao": {
+      "summary": "Reprocesamiento y consolidación de la cartera a partir de los datos y DE PARA."
+    },
+    "validacao": {
+      "summary": "Verificación de integridad, diagnósticos y prueba de resiliencia de la interfaz."
+    },
+    "serieHistorica": {
+      "summary": "Construcción y revisión de la serie histórica patrimonial."
+    }
+  },
+  "kpi": {
+    "patrimonio": {
+      "title": "Patrimonio",
+      "explain": "Total de los valores de los activos en cartera."
+    },
+    "custoAquisicao": {
+      "title": "Costo de Adquisición",
+      "explain": "Suma de todas las compras."
+    },
+    "aporteLiquido": {
+      "title": "Aporte Neto",
+      "explain": "Total comprado menos rendimientos recibidos."
+    },
+    "lucroSemRendimentos": {
+      "title": "Ganancia sin rendimientos",
+      "explain": "Cartera menos el total comprado."
+    },
+    "lucroComRendimentos": {
+      "title": "Ganancia con rendimientos",
+      "explain": "Cartera más rendimientos, menos lo comprado."
+    },
+    "rendaMensalProjetada": {
+      "title": "Renta mensual proyectada",
+      "explain": "FIIs: último rendimiento por cantidad; acciones: promedio 12m."
+    },
+    "liquidezImediata": {
+      "title": "Liquidez inmediata",
+      "explain": "Porcentaje rescatable en hasta D+2."
+    },
+    "valorImediato": {
+      "title": "Valor inmediato",
+      "explain": "Suma de los activos con rescate en hasta D+2."
+    },
+    "presoVencimento": {
+      "title": "Retenido al vencimiento",
+      "explain": "CDBs sin liquidez diaria."
+    },
+    "bloqueado": {
+      "title": "Bloqueado",
+      "explain": "Cantidad no disponible por precio."
+    },
+    "hhi": {
+      "title": "HHI",
+      "explain": "Suma de los cuadrados de las participaciones; menor es mejor."
+    },
+    "coberturaDespesas": {
+      "title": "Cobertura de gastos",
+      "explain": "Renta proyectada dividida por los gastos mensuales."
+    },
+    "fgc": {
+      "title": "FGC",
+      "explain": "Exposición en CDBs dentro del límite por emisor."
+    },
+    "capitalComVoto": {
+      "title": "Capital con voto",
+      "explain": "ON más fracción ON de las units sobre el total de acciones."
+    },
+    "duration": {
+      "title": "Duration",
+      "explain": "Plazo promedio de repricing en años."
+    }
+  },
+  "cards": {
+    "estimate": "estimación",
+    "placeholderBadge": "Listo para datos",
+    "noDataTitle": "Ningún dato importado todavía",
+    "noDataDescription": "Importe sus extractos de B3 en Configuración → Datos y Carga para consolidar su cartera aquí.",
+    "comingInNextModules": "Esta pantalla ya está integrada al Shell, tema, idioma y Design System. Las operaciones de datos se conectarán en los próximos módulos.",
+    "resilienceTitle": "Prueba de resiliencia y diagnóstico",
+    "resilienceSubtitle": "Dispare un error intencional para validar ErrorBoundary, Detalles técnicos y la continuidad de la navegación."
+  },
+  "table": {
+    "empty": "No se encontraron registros.",
+    "pendingCount_one": "{{count}} pendiente",
+    "pendingCount_other": "{{count}} pendientes"
+  },
+  "filters": {
+    "ariaLabel": "Filtros globales",
+    "period": "Período",
+    "assetClass": "Clase",
+    "institution": "Institución",
+    "liquidity": "Liquidez",
+    "searchPlaceholder": "Filtrar activo o ticker...",
+    "activeCount_one": "{{count}} filtro activo",
+    "activeCount_other": "{{count}} filtros activos",
+    "periods": {
+      "all": "Todo el período",
+      "12m": "Últimos 12 meses",
+      "ytd": "Año actual (YTD)",
+      "6m": "Últimos 6 meses"
+    },
+    "classes": {
+      "all": "Todas las clases",
+      "acoes": "Acciones",
+      "fiis": "FIIs",
+      "tesouro": "Tesouro Direto",
+      "rf": "Renta Fija"
+    },
+    "institutions": {
+      "all": "Todas las instituciones",
+      "xp": "XP Investimentos",
+      "btg": "BTG Pactual",
+      "nu": "NuInvest"
+    },
+    "liquidities": {
+      "all": "Cualquier liquidez",
+      "d2": "Hasta D+2",
+      "30d": "Hasta 30 días",
+      "vencimento": "Al vencimiento"
+    }
+  },
+  "buttons": {
+    "help": "Ayuda",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "back": "Volver",
+    "continue": "Continuar",
+    "retry": "Intentar de nuevo",
+    "undo": "Deshacer",
+    "clearFilters": "Limpiar filtros",
+    "goToUpload": "Ir a Archivos y Snapshots",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "resendLink": "Reenviar enlace",
+    "resending": "Reenviando...",
+    "changeEmail": "Cambiar correo",
+    "backToLogin": "Volver al inicio de sesión",
+    "signIn": "Ingresar",
+    "signingIn": "Ingresando...",
+    "createAccount": "Crear cuenta",
+    "creatingAccount": "Creando cuenta...",
+    "demoLogin": "Ingresar con Cuenta Demo (1 clic)",
+    "preparingDemo": "Preparando cuenta demo...",
+    "confirmDelete": "Confirmar eliminación",
+    "deleting": "Eliminando...",
+    "triggerRenderError": "Simular error de pantalla",
+    "triggerQueryError": "Simular fallo de consulta",
+    "clearQueryError": "Limpiar fallo simulado",
+    "validateAnswer": "Validar respuesta",
+    "validating": "Validando...",
+    "saveNewPassword": "Guardar nueva contraseña",
+    "saving": "Guardando..."
+  },
+  "auth": {
+    "tabs": {
+      "login": "Ingresar",
+      "register": "Crear cuenta"
+    },
+    "login": {
+      "title": "Ingresar a InvestidorSolitario",
+      "subtitle": "Acceda a su cartera consolidada de B3.",
+      "keepSignedIn": "Mantener sesión iniciada (7 días)",
+      "forgotLink": "Recuperar contraseña"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "subtitle": "Después del registro, enviaremos un enlace de confirmación a su correo. El acceso solo se habilita tras la confirmación.",
+      "fieldEmail": "1. Correo electrónico",
+      "fieldPhone": "2. Teléfono",
+      "fieldPassword": "3. Contraseña",
+      "fieldConfirmPassword": "4. Confirmar contraseña",
+      "fieldQuestion": "5. Pregunta de seguridad",
+      "fieldCustomQuestion": "Su pregunta personalizada (mín. 5 caracteres)",
+      "fieldAnswer": "6. Respuesta",
+      "emailPlaceholder": "nombre@ejemplo.com",
+      "phonePlaceholder": "(11) 99999-9999",
+      "passwordPlaceholder": "Mín. 8 caracteres con letra y número",
+      "confirmPlaceholder": "Repita la contraseña",
+      "customQuestionOption": "Personalizada…",
+      "customQuestionPlaceholder": "Ej.: Nombre de la calle de mi infancia",
+      "answerPlaceholder": "Mín. 3 caracteres",
+      "answerHint": "Guárdela bien: es la que recupera su contraseña.",
+      "emailInvalidLive": "Correo inválido (requiere @, dominio con punto, TLD ≥ 2 letras y sin espacios).",
+      "alreadyRegisteredNotice": "Este correo ya está registrado. Si aún no confirmó, reenvíe el enlace; si ya confirmó, inicie sesión.",
+      "questions": [
+        "Primera mascota",
+        "Ciudad en la que nació",
+        "Escuela primaria",
+        "Apellido de soltera de la madre",
+        "Modelo del primer coche"
+      ]
+    },
+    "pending": {
+      "title": "Confirme su correo",
+      "body": "Enviamos un enlace a su correo. Haga clic para habilitar el acceso.",
+      "validity": "El enlace es válido por 24 horas. Revise también la carpeta de spam.",
+      "registeredEmailLabel": "Correo registrado",
+      "resendEmailLabel": "Correo para reenvío",
+      "cooldown_one": "Espere {{count}}s para reenviar.",
+      "cooldown_other": "Espere {{count}}s para reenviar."
+    },
+    "verify": {
+      "titleInvalid": "Enlace inválido o expirado.",
+      "subtitleInvalid": "No fue posible validar su enlace de confirmación. Solicite un nuevo enlace abajo.",
+      "titleDefault": "Confirme su correo",
+      "subtitleDefault": "Enviamos un enlace a su correo. Haga clic para habilitar el acceso.",
+      "resendLabel": "Correo para reenviar enlace"
+    }
+  },
+  "recovery": {
+    "title": "Recuperar contraseña ({{step}}/3)",
+    "subtitle": "Identificación por correo y teléfono, validación de la pregunta de seguridad y nueva contraseña.",
+    "emailLabel": "Correo electrónico",
+    "phoneLabel": "Teléfono registrado",
+    "demoHintTitle": "Pista cuenta demo:",
+    "demoHintAnswer": "respuesta",
+    "yourQuestionLabel": "Su pregunta de seguridad",
+    "answerLabel": "Respuesta",
+    "answerPlaceholder": "Escriba su respuesta",
+    "answerValidatedBanner": "Respuesta validada. Defina su nueva contraseña abajo.",
+    "newPasswordLabel": "Nueva contraseña",
+    "confirmNewPasswordLabel": "Confirmar nueva contraseña",
+    "verifying": "Verificando..."
+  },
+  "modals": {
+    "deleteAccount": {
+      "title": "Eliminar cuenta permanentemente",
+      "warning": "Todos los datos serán eliminados permanentemente: usuario, cartera, snapshots, transacciones, DE PARAs y preferencias. Esta acción no se puede deshacer."
+    }
+  },
+  "toasts": {
+    "emailConfirmed": "Correo confirmado.",
+    "linkResent": "Enlace de confirmación reenviado. Revise su bandeja de entrada.",
+    "demoWelcome": "Bienvenido a la cuenta demo de InvestidorSolitario.",
+    "passwordUpdated": "Contraseña actualizada con éxito. Ingrese de nuevo con la nueva contraseña.",
+    "accountDeleted": "Cuenta y datos eliminados permanentemente.",
+    "backupSoon": "El respaldo de InvestidorSolitario estará disponible en el Módulo 09.",
+    "filtersCleared": "Filtros limpiados."
+  },
+  "errors": {
+    "loadFail": "No fue posible cargar los datos.",
+    "screenCrashTitle": "Ocurrió un error en esta pantalla",
+    "screenCrashDesc": "La navegación sigue funcionando normalmente. Puede intentar de nuevo o elegir otra pantalla en el menú lateral.",
+    "techDetails": "Detalles técnicos",
+    "query": "consulta/contexto",
+    "code": "código",
+    "message": "mensaje",
+    "timestamp": "fecha/hora",
+    "sessionExpired": "Su sesión expiró. Ingrese de nuevo.",
+    "emailNotConfirmed": "Confirme su correo para ingresar.",
+    "linkExpired": "Enlace inválido o expirado.",
+    "sendRateLimit": "Demasiados envíos. Inténtelo más tarde.",
+    "invalidEmail": "Ingrese un correo electrónico válido.",
+    "emptyPassword": "Ingrese su contraseña.",
+    "invalidPhone": "Ingrese un teléfono válido con código de área (10 u 11 dígitos).",
+    "weakPassword": "La contraseña debe tener al menos 8 caracteres con letra y número.",
+    "passwordMismatch": "Las contraseñas no coinciden.",
+    "invalidQuestion": "La pregunta de seguridad personalizada debe tener al menos 5 caracteres.",
+    "invalidAnswer": "La respuesta de seguridad debe tener al menos 3 caracteres.",
+    "querySimMessage": "No fue posible cargar los datos. Ningún secreto, token o clave se expone en los detalles técnicos."
+  },
+  "upload": {
+    "dropzoneHint": "Arrastre planillas XLSX de B3 o haga clic para seleccionar."
+  },
+  "prefs": {
+    "themeLabel": "Tema",
+    "themeSystem": "Sistema",
+    "themeDark": "Oscuro",
+    "themeLight": "Claro",
+    "languageLabel": "Idioma"
+  },
+  "notes": {
+    "methodologyTitle": "Nota de metodología",
+    "visaoGeral": "Todos los indicadores y gráficos respetan íntegramente los filtros globales activos. Los valores internos se calculan en centavos enteros con tolerancia de R$ 0,02.",
+    "alocacoes": "Las clasificaciones siguen el DE PARA personalizado del usuario como fuente única de verdad.",
+    "liquidez": "La liquidez inmediata considera activos rescatables en hasta D+2.",
+    "ativosAgregados": "Cantidades: acciones y FIIs enteras; Tesouro con 2 decimales; CDB según el archivo.",
+    "aportesLucro": "Los rendimientos derivan exclusivamente de los movimientos clasificados como Categoría = Provento.",
+    "outrosKpis": "Las proyecciones muestran la etiqueta \"estimación\". HHI representa la suma de los cuadrados de las participaciones."
+  },
+  "docs": {
+    "title": "Centro de Ayuda — InvestidorSolitario",
+    "subtitle": "Disponible con o sin inicio de sesión, en el idioma y tema activos. El contenido completo se ampliará en el Módulo 10.",
+    "sections": [
+      {
+        "id": "sobre",
+        "title": "¿Qué es InvestidorSolitario?",
+        "body": "Aplicación web para importar planillas de B3 (posición y movimientos), consolidar su cartera con DE PARA personalizable y seguir sus resultados en **Análisis Visuales**, **Otros KPIs** y **Configuración**."
+      },
+      {
+        "id": "filtros",
+        "title": "Filtros globales",
+        "body": "La barra de filtros aparece solo en **Análisis Visuales** y afecta todos los gráficos, tablas, alertas y KPIs. Los filtros activos se destacan en dorado; use **Limpiar filtros** para restaurar la vista completa."
+      },
+      {
+        "id": "cadastro",
+        "title": "Registro y verificación de correo",
+        "body": "Al hacer clic en **Crear cuenta**, enviamos un enlace válido por 24 horas. Si no lo recibe, use **Reenviar enlace** tras el intervalo de 60 segundos o abra **Ayuda** en cualquier momento."
+      },
+      {
+        "id": "privacidade",
+        "title": "Seguridad, tema e idioma",
+        "body": "Los selectores de **Tema** e **Idioma** funcionan sin iniciar sesión. Los datos de B3, los valores de DE PARA y su pregunta de seguridad nunca se traducen, y **Detalles técnicos** nunca exponen contraseñas ni tokens."
+      }
+    ]
+  }
+}

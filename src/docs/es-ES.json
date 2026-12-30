@@ -1,0 +1,92 @@
+{
+  "title": "Ayuda — InvestidorSolitario",
+  "searchPlaceholder": "Buscar en la ayuda...",
+  "tocLabel": "Índice",
+  "emptySearch": "No se encontraron temas para su búsqueda.",
+  "sections": [
+    {
+      "id": "o-que-e",
+      "title": "Qué es",
+      "paragraphs": [
+        "**InvestidorSolitario** muestra **su cartera de B3** en gráficos y números. Cargue sus archivos de B3 y siga todo."
+      ]
+    },
+    {
+      "id": "comecar",
+      "title": "Comenzar",
+      "paragraphs": [
+        "1. Toque **Crear cuenta**.",
+        "2. Complete **Correo electrónico**, **Teléfono**, **Contraseña**, **Confirmar contraseña**, **Pregunta de seguridad** y **Respuesta**.",
+        "3. Abra su correo y **haga clic en el enlace** enviado.",
+        "4. Listo: el acceso queda **habilitado**.",
+        "**Sin hacer clic en el enlace no puede ingresar.** El enlace vale **24 horas**. Revise también el **spam**.",
+        "Para probar rápido, use **Ingresar con Cuenta Demo (1 clic)**."
+      ]
+    },
+    {
+      "id": "entrar-e-sair",
+      "title": "Ingresar y salir",
+      "paragraphs": [
+        "• **Ingresar**: correo y contraseña.",
+        "• Marque **Mantener sesión iniciada (7 días)** para permanecer conectado por **7 días**.",
+        "• Sin marcar, la sesión expira tras **30 minutos sin actividad**.",
+        "• **Salir** cierra la sesión al instante."
+      ]
+    },
+    {
+      "id": "esqueci-a-senha",
+      "title": "Recuperar contraseña",
+      "paragraphs": [
+        "1. Toque **Recuperar contraseña**.",
+        "2. Ingrese **Correo** y **Teléfono** registrados.",
+        "3. Responda su **pregunta de seguridad**.",
+        "4. Defina y confirme la **nueva contraseña**."
+      ]
+    },
+    {
+      "id": "tema-e-idioma",
+      "title": "Tema e idioma",
+      "paragraphs": [
+        "Arriba: **Tema** (**Claro**, **Oscuro**, **Sistema**) e **Idioma** (**PT-BR**, **EN-US**, **ES**). Funciona **antes de ingresar**."
+      ]
+    },
+    {
+      "id": "carregar-arquivos",
+      "title": "Cargar archivos",
+      "paragraphs": [
+        "Vaya a **Configuración › Datos y Carga › Archivos y Snapshots**.",
+        "• **Posición**: reemplaza todo y crea un **Snapshot**.",
+        "• **Movimientos**: hace upsert por la clave de 5 campos sin duplicar."
+      ]
+    },
+    {
+      "id": "filtros",
+      "title": "Filtros",
+      "paragraphs": [
+        "La **barra de filtros** aparece en **Análisis Visuales**. Los filtros activos se muestran en **ámbar** y afectan **todos los números y gráficos**."
+      ]
+    },
+    {
+      "id": "analises-visuais",
+      "title": "Análisis Visuales",
+      "paragraphs": [
+        "• **Visión General**, **Asignaciones**, **Liquidez**, **Activos Agregados**, **Aportes y Ganancia** y **Otros KPIs** (solo tarjetas + premisas)."
+      ]
+    },
+    {
+      "id": "quando-da-erro",
+      "title": "Cuando ocurre un error",
+      "paragraphs": [
+        "Aparece **No fue posible cargar los datos.** Abra **Detalles técnicos** para ver consulta, código y mensaje."
+      ]
+    },
+    {
+      "id": "duvidas-rapidas",
+      "title": "Dudas rápidas",
+      "paragraphs": [
+        "• **¿No llegó el correo?** Revise el **spam**, espere **60 segundos** y use **Reenviar enlace**.",
+        "• **¿Cripto?** No forma parte de la aplicación."
+      ]
+    }
+  ]
+}
