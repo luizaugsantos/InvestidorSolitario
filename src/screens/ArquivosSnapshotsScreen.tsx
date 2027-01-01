@@ -74,8 +74,8 @@ export function ArquivosSnapshotsScreen() {
 
   const positionCountInQueue = queue.filter((q) => q.parsed.kind === 'position').length
 
-  const processFiles = async (fileList: FileList | null) => {
-    if (!fileList || fileList.length === 0) return
+  const processFiles = async (files: readonly File[]) => {
+    if (files.length === 0) return
     setParsing(true)
     setError(null)
     try {
@@ -87,7 +87,7 @@ export function ArquivosSnapshotsScreen() {
       )
 
       const added: QueuedFileItem[] = []
-      for (const file of Array.from(fileList)) {
+      for (const file of files) {
         const buffer = await file.arrayBuffer()
         const parsed = await parseB3Workbook(buffer, file.name)
 
@@ -396,7 +396,8 @@ export function ArquivosSnapshotsScreen() {
 
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault()
-    void processFiles(e.dataTransfer.files)
+    const files = Array.from(e.dataTransfer.files ?? [])
+    void processFiles(files)
   }
 
   const totalPositions = acoes.length + fiis.length + rendaFixa.length + tesouro.length
@@ -446,8 +447,9 @@ export function ArquivosSnapshotsScreen() {
           multiple
           className="sr-only"
           onChange={(e) => {
-            void processFiles(e.target.files)
+            const files = Array.from(e.target.files ?? [])
             e.target.value = ''
+            void processFiles(files)
           }}
         />
         <input
