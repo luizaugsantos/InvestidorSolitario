@@ -7,6 +7,7 @@
   "nav": {
     "groups": {
       "analisesVisuais": "Análises Visuais",
+      "analiseAvancada": "Análise Avançada",
       "configuracoes": "Configurações"
     },
     "subgroups": {
@@ -21,6 +22,11 @@
       "ativosAgregados": "Ativos Agregados",
       "aportesLucro": "Aportes & Lucro",
       "outrosKpis": "Outros KPIs",
+      "precoMedio": "Preço Médio",
+      "rendaFixaTesouro": "Renda Fixa & Tesouro",
+      "prazos": "Prazos",
+      "rendaProventos": "Renda & Proventos",
+      "riscoConcentracao": "Risco & Concentração",
       "arquivosSnapshots": "Arquivos & Snapshots",
       "transacoes": "Transações",
       "pendenciasDePara": "Pendências DE PARA",
@@ -29,8 +35,7 @@
       "tiposMovimentacao": "Tipos de Movimentação",
       "regrasLimpeza": "Regras & Limpeza",
       "consolidacao": "Consolidação",
-      "validacao": "Validação",
-      "serieHistorica": "Série Histórica"
+      "validacao": "Validação"
     },
     "footer": {
       "guestName": "Sessão local",
@@ -59,6 +64,21 @@
     "outrosKpis": {
       "summary": "Indicadores agregados complementares: renda projetada, liquidez imediata, HHI, FGC e duration."
     },
+    "precoMedio": {
+      "summary": "Preço médio ponderado, lucro não realizado, realizado e ranking de ganhos e perdas."
+    },
+    "rendaFixaTesouro": {
+      "summary": "Detalhamento de títulos de Renda Fixa e Tesouro Direto, indexadores, carry e alíquota implícita."
+    },
+    "prazos": {
+      "summary": "Escada de vencimentos, duration, liquidez por horizonte e fluxo projetado no vencimento."
+    },
+    "rendaProventos": {
+      "summary": "Histórico mensal de proventos, dividend yield, yield on cost e projeção de renda futura."
+    },
+    "riscoConcentracao": {
+      "summary": "Concentração por ativo, setor, emissor, custodiante, índice HHI e cobertura FGC."
+    },
     "arquivosSnapshots": {
       "summary": "Upload de planilhas XLSX da B3 (posição e movimentações) e histórico de snapshots."
     },
@@ -84,10 +104,7 @@
       "summary": "Reprocessamento e consolidação da carteira a partir dos dados e DE PARA."
     },
     "validacao": {
-      "summary": "Verificação de integridade, diagnósticos e teste de resiliência da interface."
-    },
-    "serieHistorica": {
-      "summary": "Construção e revisão da série histórica patrimonial."
+      "summary": "Verificação de integridade, validação cruzada e correção manual de inconsistências."
     }
   },
   "kpi": {

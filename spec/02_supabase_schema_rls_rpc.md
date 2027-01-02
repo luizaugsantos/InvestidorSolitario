@@ -3,7 +3,7 @@
 **Entrega:** projeto Supabase, migrações, RLS, trigger de perfil, funções RPC de carga, cliente tipado. Sem telas novas.
 
 ## 1. Invariantes
-`tb_/col_`; **RLS em todas as tabelas**; posição truncate+insert **atômica via RPC**; upserts por constraint única; snapshots append-only; **sem coluna de custos**; **proventos só via view**; **sem reconciliação**; `service_role` só no servidor.
+`tb_/col_`; **RLS em todas as tabelas**; posição truncate+insert **atômica via RPC**; upserts por constraint única; snapshots append-only; **sem coluna de custos**; **proventos só via view**; **validação cruzada ativa na aba Validação**; `service_role` só no servidor.
 **Novo na v4.1:** o perfil é criado por **trigger** no `auth.users`, porque no cadastro com confirmação de e-mail **ainda não existe sessão** e a RLS bloquearia o insert feito pelo cliente.
 
 ## 2. Setup Supabase
@@ -123,7 +123,7 @@ end $$;
 Outras RPC: `fn_clear_data(p_scope text)` (`position|transactions|all`, preservando DE PARA/preferências) e `fn_position_status()` (contagem por tabela).
 
 ## 9. Views
-`vw_proventos` · `vw_posicao_consolidada` · `vw_pendencias`, com `security_invoker = true`. **Sem view de reconciliação.**
+`vw_proventos` · `vw_posicao_consolidada` · `vw_pendencias`, com `security_invoker = true`. Validação cruzada calculada no motor e exibida na aba Validação.
 
 ## 10. Cliente no frontend
 ```ts

@@ -63,7 +63,7 @@
       "id": "filtros",
       "title": "Filtros",
       "paragraphs": [
-        "La **barra de filtros** aparece en **Análisis Visuales**. Los filtros activos se muestran en **ámbar** y afectan **todos los números y gráficos**."
+        "La **barra de filtros** aparece en **Análisis Visuales** y **Análisis Avanzado**. Los filtros activos se muestran en **ámbar** y afectan **todos los números y gráficos**."
       ]
     },
     {
@@ -71,6 +71,17 @@
       "title": "Análisis Visuales",
       "paragraphs": [
         "• **Visión General**, **Asignaciones**, **Liquidez**, **Activos Agregados**, **Aportes y Ganancia** y **Otros KPIs** (solo tarjetas + premisas)."
+      ]
+    },
+    {
+      "id": "analise-avancada",
+      "title": "Análisis Avanzado",
+      "paragraphs": [
+        "• **Precio Promedio**: precio promedio ponderado, ganancia no realizada y realizada, retorno total y ranking de ganancias/pérdidas.",
+        "• **Renta Fija y Tesoro**: títulos públicos y privados, indexadores, carry anual, tasa implícita, CAGR y selector bruto/líquido.",
+        "• **Plazos y Vencimientos**: escalera de vencimientos, duration, ventanas de liquidez y flujo proyectado al vencimiento.",
+        "• **Renta y Dividendos**: historial mensual de proventos, Dividend Yield, Yield on Cost y proyección de renta futura.",
+        "• **Riesgo y Concentración**: índice HHI, concentración por activo, sector, emisor y custodio, cobertura FGC y capital con voto."
       ]
     },
     {

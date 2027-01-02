@@ -93,10 +93,10 @@ Secrets: `supabase secrets set SUPABASE_SERVICE_ROLE_KEY=...` — nunca no front
 
 ## 8. Conta demo
 `demo@b3.app` / `demo123` · telefone `(11) 98888-7777` · pergunta: primeira mascota · resposta `thor`.
-Criada por script/Edge Function com **`email_confirm: true`** (via `auth.admin.createUser`) para **não depender de e-mail**. Pré-carregada com posição do fixture + movimentações/proventos + 1 snapshot histórico. Botão de acesso rápido no login; dica da demo na etapa 1 da recuperação.
+Criada por script/Edge Function com **`email_confirm: true`** (via `auth.admin.createUser`) para **não depender de e-mail**. Pré-carregada com posição do fixture + movimentações/proventos + 1 snapshot histórico. Botão de acesso rápido no login; dica da demo na etapa 1 da recuperação. **Na conta demo, os botões "Excluir conta" e "Backup" devem ficar ocultos.**
 
 ## 9. Exclusão de conta
-Botão no rodapé lateral → modal com aviso exato: **"Todos os dados serão excluídos permanentemente: usuário, carteira, snapshots, transações, DE PARAs e preferências. Esta ação não pode ser desfeita."**
+Botão no rodapé lateral (oculto na conta demo) → modal com aviso exato: **"Todos os dados serão excluídos permanentemente: usuário, carteira, snapshots, transações, DE PARAs e preferências. Esta ação não pode ser desfeita."**
 Confirmar → Edge Function `delete-account` (`service_role`) apaga dados e o registro em `auth.users` (cascade) → `signOut` → login com confirmação.
 
 ## 10. Erros

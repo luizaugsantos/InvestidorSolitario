@@ -5,6 +5,13 @@ import { useAuthStore } from './data/authStore'
 import { AUTH_ROUTES } from './data/navigation'
 import { applyThemeToDom, usePreferencesStore } from './data/stores'
 import i18n from './i18n'
+import {
+  PrecoMedioScreen,
+  PrazosScreen,
+  RendaFixaTesouroScreen,
+  RendaProventosScreen,
+  RiscoConcentracaoScreen,
+} from './screens/AdvancedAnalyticsScreens'
 import { ArquivosSnapshotsScreen } from './screens/ArquivosSnapshotsScreen'
 import {
   AwaitingConfirmationScreen,
@@ -22,7 +29,6 @@ import {
 import {
   ConsolidacaoScreen,
   RegrasLimpezaScreen,
-  SerieHistoricaScreen,
   ValidacaoScreen,
 } from './screens/PreparacaoScreens'
 import { TransacoesScreen } from './screens/TransacoesScreen'
@@ -107,7 +113,10 @@ export function App() {
               <span className="brand-dot" aria-hidden="true">
                 IS
               </span>
-              <span>{t('app.name')}</span>
+              <span className="brand-text">
+                <span className="brand-name">{t('app.name')}</span>
+                <span className="brand-signature">Luiz Augusto(pretobdv)</span>
+              </span>
             </div>
             <p style={{ fontSize: 13, color: 'var(--text-2)' }}>{t('app.validatingSession')}</p>
           </div>
@@ -140,7 +149,7 @@ export function App() {
         <Route path={AUTH_ROUTES.emailConfirmation} element={<EmailConfirmationScreen />} />
         <Route path={AUTH_ROUTES.recoverPassword} element={<RecoverPasswordScreen />} />
 
-        {/* Shell principal protegido com exatamente as 16 telas-folha (§4.1) */}
+        {/* Shell principal protegido com exatamente as 20 telas-folha (§4.1) */}
         <Route
           element={
             <RequireAuth>
@@ -158,6 +167,13 @@ export function App() {
           <Route path="/analises/aportes-lucro" element={<AportesLucroScreen />} />
           <Route path="/analises/outros-kpis" element={<OutrosKpisScreen />} />
 
+          {/* Análise Avançada (5 folhas — Módulo 11) */}
+          <Route path="/analise-avancada/preco-medio" element={<PrecoMedioScreen />} />
+          <Route path="/analise-avancada/renda-fixa-tesouro" element={<RendaFixaTesouroScreen />} />
+          <Route path="/analise-avancada/prazos" element={<PrazosScreen />} />
+          <Route path="/analise-avancada/renda-proventos" element={<RendaProventosScreen />} />
+          <Route path="/analise-avancada/risco-concentracao" element={<RiscoConcentracaoScreen />} />
+
           {/* Configurações → Dados e Upload (3 folhas) */}
           <Route path="/configuracoes/dados/arquivos" element={<ArquivosSnapshotsScreen />} />
           <Route path="/configuracoes/dados/transacoes" element={<TransacoesScreen />} />
@@ -168,11 +184,10 @@ export function App() {
           <Route path="/configuracoes/de-para/instituicoes" element={<DeParaInstituicoesScreen />} />
           <Route path="/configuracoes/de-para/movimentacoes" element={<DeParaMovimentacoesScreen />} />
 
-          {/* Configurações → Preparação de Dados (4 folhas) */}
+          {/* Configurações → Preparação de Dados (3 folhas — sem Série Histórica) */}
           <Route path="/configuracoes/preparacao/regras" element={<RegrasLimpezaScreen />} />
           <Route path="/configuracoes/preparacao/consolidacao" element={<ConsolidacaoScreen />} />
           <Route path="/configuracoes/preparacao/validacao" element={<ValidacaoScreen />} />
-          <Route path="/configuracoes/preparacao/serie-historica" element={<SerieHistoricaScreen />} />
 
           <Route path="*" element={<Navigate to="/analises/visao-geral" replace />} />
         </Route>

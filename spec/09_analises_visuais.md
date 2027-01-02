@@ -3,7 +3,7 @@
 **Entrega:** Visão Geral, Alocações, Liquidez, Ativos Agregados, Aportes & Lucro e **Outros KPIs** — completas e totalmente filtráveis.
 
 ## 1. Invariantes
-Tudo filtrado (incl. KPIs e rodapés); Título + explicação em letra menor; nota de metodologia por aba; sem custos; proventos derivados; DE PARA é a fonte de verdade; **não criar telas/gráficos proibidos** (Módulo 01 §4.3); acesso só com e-mail confirmado. Falha → **Detalhes técnicos**.
+Tudo filtrado (incl. KPIs e rodapés); Título + explicação em letra menor; nota de metodologia por aba; sem custos; proventos derivados; DE PARA é a fonte de verdade; telas de **Análise Avançada** vivem no Módulo 11 (não misturar objetos delas dentro de Outros KPIs); acesso só com e-mail confirmado. Falha → **Detalhes técnicos**.
 
 ## 2. Visão Geral
 **KPIs (5):** Patrimônio ("Total dos valores dos ativos em carteira." + chips RV%/RF%) · Custo de Aquisição ("Soma de todas as compras.") · Aporte Líquido ("Total comprado menos rendimentos recebidos.") · Lucro Total ("Carteira mais rendimentos, menos o comprado." + % sobre aporte) · Renda 12m ("Proventos recebidos nos últimos 12 meses.").
@@ -16,7 +16,7 @@ Donut por classe + tabela **Alvos e desvio** (valor, % atual, **% alvo editável
 **KPIs (4):** Liquidez imediata % · Valor imediato · Preso no vencimento · Bloqueado (explicações canônicas). Buckets: RV disp + Tesouro + CDB diária → imediata; demais CDB → vencimento; indisponível×preço → bloqueado. Donut dos buckets. Tabela de CDBs com **toggle Liquidez diária por título** (padrão: no vencimento), em `tb_preferencias_ativo`, **imune ao truncate**.
 
 ## 5. Ativos Agregados
-Tabela consolidada (mesmo ticker em várias corretoras = 1 linha): Ticker+Nome, Classe, Setor (não classificado destacado), Corretoras, Qtd, **PM**, Preço, Valor, Δ% latente, Peso %. Busca, ordenação, chips de **visões salvas**. Clique → drawer. Rodapé filtrado. *Não há tela de Preço Médio.*
+Tabela consolidada (mesmo ticker em várias corretoras = 1 linha): Ticker+Nome, Classe, Setor (não classificado destacado), Corretoras, Qtd, **PM**, Preço, Valor, Δ% latente, Peso %. Busca, ordenação, chips de **visões salvas**. Clique → drawer. Rodapé filtrado.
 
 ## 6. Aportes & Lucro
 **KPIs (5):** Custo de Aquisição · Rendimentos recebidos · Aporte Líquido · Lucro sem rendimentos (+% sobre custo) · Lucro Total (+% sobre aporte). Card **Identidade**: `Lucro com rendimentos = Patrimônio − Aporte Líquido` ✓/⚠ ao vivo. Colunas mensais **Compras** e **Rendimentos**. Tabela por ativo. Transferência não é aporte; Taxa sem efeito; Vendas não deduzem.

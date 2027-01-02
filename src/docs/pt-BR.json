@@ -90,6 +90,17 @@
       ]
     },
     {
+      "id": "analise-avancada",
+      "title": "Análise Avançada",
+      "paragraphs": [
+        "• **Preço Médio**: PM ponderado por ativo, lucro não realizado, realizado, retorno total, gráfico de posição vs. PM e ranking de ganhos e perdas.",
+        "• **Renda Fixa & Tesouro**: títulos públicos e privados, indexadores, carry anual estimado, alíquota implícita de IR, CAGR e toggle de valor bruto ou líquido.",
+        "• **Prazos**: escada de vencimentos, duration ponderada, janelas de liquidez, fluxo projetado no vencimento e alertas de anos sem vencimento.",
+        "• **Renda & Proventos**: histórico mensal de proventos, Dividend Yield, Yield on Cost, sazonalidade e projeção de renda futura com premissas editáveis.",
+        "• **Risco & Concentração**: índice HHI, concentração por ativo, setor, emissor e custodiante, cobertura do FGC (limite de R$ 250 mil por emissor) e capital com voto."
+      ]
+    },
+    {
       "id": "configuracoes",
       "title": "Configurações",
       "paragraphs": [

@@ -67,7 +67,7 @@
       "id": "filtros",
       "title": "Filters",
       "paragraphs": [
-        "The **filter bar** stays at the top of **Visual Analysis**. Active filters show in **amber** and affect **every number and chart**.",
+        "The **filter bar** stays at the top of **Visual Analysis** and **Advanced Analysis**. Active filters show in **amber** and affect **every number and chart**.",
         "Use **Clear filters** to return to the full portfolio."
       ]
     },
@@ -81,6 +81,17 @@
         "• **Aggregated Assets**: consolidated list with average price (PM). Click a row for details.",
         "• **Contributions & Profit**: purchases, income, profit identity, and monthly bars.",
         "• **Other KPIs**: cards only, no charts, with live editable assumptions."
+      ]
+    },
+    {
+      "id": "analise-avancada",
+      "title": "Advanced Analysis",
+      "paragraphs": [
+        "• **Average Cost**: weighted average cost per asset, unrealized and realized gains, total return, and gain/loss ranking.",
+        "• **Fixed Income & Treasury**: bonds breakdown, indexers, estimated annual carry, implied tax rate, CAGR, and gross/net toggle.",
+        "• **Maturities**: maturity ladder, weighted duration, liquidity buckets, projected cash flow at maturity, and gap alerts.",
+        "• **Income & Dividends**: monthly dividend history, Dividend Yield, Yield on Cost, seasonality, and projected income with editable assumptions.",
+        "• **Risk & Concentration**: HHI index, concentration by asset, sector, issuer, and custodian, FGC coverage, and voting capital."
       ]
     },
     {

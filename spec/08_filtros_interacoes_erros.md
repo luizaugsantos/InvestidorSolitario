@@ -17,7 +17,7 @@ Ano · Mês · Período (de/até); Corretora · Conta; Ticker; Classe (Ações/F
 | Evolução/Dietz | ✅ | janela conforme período | — |
 
 ## 4. UI e persistência
-Barra fixa nas Análises Visuais (oculta em Configurações). Estado global em Zustand, persistido em `investidorsolitario.filtros` **e** `tb_preferencias.col_filtros` (debounce 500 ms) → restaura no login. Padrão **Visão Total**; multi-seleção; **AND** entre dimensões. Filtro ativo = **chip âmbar removível** + contador + **Limpar todos** + selo **"Filtrado · N"**. Popover por dimensão (checkbox + busca) e modal **Todos os filtros**. **Visões salvas** em `tb_visoes_salvas`. Tema/idioma não alteram filtros. Recálculo imediato sem perder foco/scroll.
+Barra fixa nas Análises Visuais e Análise Avançada (oculta em Configurações). Estado global em Zustand, persistido em `investidorsolitario.filtros` **e** `tb_preferencias.col_filtros` (debounce 500 ms) → restaura no login. Padrão **Visão Total**; multi-seleção; **AND** entre dimensões. Filtro ativo = **chip âmbar removível** + contador + **Limpar todos** + selo **"Filtrado · N"**. Popover por dimensão (checkbox + busca) e modal **Todos os filtros**. **Visões salvas** em `tb_visoes_salvas`. Tema/idioma não alteram filtros. Recálculo imediato sem perder foco/scroll.
 
 ## 5. Interações
 **Drawer do ativo**: badges, KPIs valor/latente, linhas (classificação, empresa, qtd, PM, preço, custo, realizado, proventos 12m, vencimento+dias), custódia, **Classificar agora**, **Favoritar**, **Ver transações**; fecha por X/scrim/Esc; **conteúdo filtrado**.
@@ -38,10 +38,10 @@ Ações: **Tentar novamente**, **Copiar detalhes**. **Nunca** senha, token, `ser
 | Alerta | Destino |
 |---|---|
 | Pendências DE PARA | Configurações › Dados e Upload › Pendências DE PARA |
-| Concentração por emissor | Análises Visuais › **Outros KPIs** (grupo Risco) |
-| Custódia concentrada | Análises Visuais › **Outros KPIs** (grupo Risco) |
-| Ativos abaixo do PM | Análises Visuais › **Ativos Agregados** |
-| Gaps de vencimento | Análises Visuais › **Outros KPIs** (grupo Prazos) |
+| Concentração por emissor | Análise Avançada › **Risco & Concentração** |
+| Custódia concentrada | Análise Avançada › **Risco & Concentração** |
+| Ativos abaixo do PM | Análise Avançada › **Preço Médio** |
+| Gaps de vencimento | Análise Avançada › **Prazos** |
 
 ## 9. Aceite do Módulo
 1. Ano=2020 → tudo filtrado; chips/contador/selo; Limpar restaura. 2. Corretora=Clear restringe tudo; PM no escopo; totalizadores filtrados. 3. Filtros persistem reload/relogin (local + banco); visões salvas aplicam. 4. Drawer filtrado; fecha por X/scrim/Esc. 5. Exclusões com Desfazer; confirmações com escopo. 6. Drag persiste; lote ok. 7. **Ajuda** abre do cabeçalho e das telas de auth. 8. Erro mostra **Detalhes técnicos** + Tentar novamente + Copiar detalhes, sem dados sensíveis. 9. Alertas só para telas existentes.

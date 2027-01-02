@@ -1,19 +1,16 @@
-import { AlertTriangle, Bug } from 'lucide-react'
-import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import {
-  CartesianGrid,
-  Legend,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
+import { Pencil, X } from 'lucide-react'
+import { useState, type FormEvent } from 'react'
 import { useAuthStore } from '../data/authStore'
+import { normalizeSupabaseError, toTechnicalDiagnostic, type DataError } from '../data/errors'
 import { usePortfolioStore } from '../data/portfolioStore'
-import { usePreferencesStore } from '../data/stores'
+import {
+  updatePosicaoAcaoById,
+  updatePosicaoFiiById,
+  updatePosicaoRendaFixaById,
+  updatePosicaoTesouroById,
+} from '../data/repositories'
+import { usePreferencesStore, useUiStore } from '../data/stores'
+import type { AssetClassCanonical } from '../engine/portfolioEngine'
 import { formatCentsBRL, formatDateLocale, formatPercent } from '../engine/precision'
 import { Card } from '../ui/Card'
 import { KpiCard } from '../ui/KpiCard'
@@ -134,7 +131,7 @@ export function RegrasLimpezaScreen() {
         )}
       </Card>
 
-      <MethodologyNote content="Ordenação canônica: data ISO → ticker alfabético → ordem do arquivo. Sem validação cruzada entre movimentação e posição (Regra de Ouro nº 5)." />
+      <MethodologyNote content="Ordenação canônica: data ISO → ticker alfabético → ordem do arquivo. Validação cruzada movimentação × posição ativa na aba Validação." />
     </>
   )
 }
@@ -217,41 +214,364 @@ export function ConsolidacaoScreen() {
   )
 }
 
-/* ---------- 3. Validação (§5 Módulo 07 + Resiliência) ---------- */
+/* ---------- 3. Validação (Validação cruzada ativa + edição manual de NOK; sem quadro de resiliência) ---------- */
 
-function CrashTrigger(): never {
-  throw new Error('Intentional ErrorBoundary validation error.')
+interface EditablePositionDraft {
+  readonly id: string
+  readonly classe: AssetClassCanonical
+  readonly sourceTable: 'cross' | 'line'
+  readonly inconsistencyShort: string
+  readonly inconsistencyDetail: string
+  readonly produto: string
+  readonly instituicao: string
+  readonly codigo: string
+  readonly quantidade: string
+  readonly quantidadeDisponivel: string
+  readonly quantidadeIndisponivel: string
+  readonly preco: string
+  readonly valorPrincipal: string
+  readonly valorAplicado?: string
+  readonly valorBruto?: string
+  readonly valorLiquido?: string
+}
+
+function getCrossNokTooltip(qtdPosicao: number, qtdMovimentacoes: number, deltaQtd: number): string {
+  if (qtdMovimentacoes === 0 && qtdPosicao > 0) {
+    return 'Sem histórico de movimentações para esta posição em carteira.'
+  }
+  if (deltaQtd > 0) {
+    return 'Posição maior que o saldo calculado nas movimentações.'
+  }
+  return 'Posição menor que o saldo calculado nas movimentações.'
+}
+
+function getLineNokTooltip(): string {
+  return 'Divergência entre Qtd × Preço e valor informado.'
 }
 
 export function ValidacaoScreen() {
-  const { t } = useTranslation()
+  const user = useAuthStore((s) => s.user)
   const language = usePreferencesStore((s) => s.language)
-  const computed = usePortfolioStore((s) => s.computed)
-  const [shouldCrash, setShouldCrash] = useState(false)
-  const [showQueryFailure, setShowQueryFailure] = useState(false)
+  const pushToast = useUiStore((s) => s.pushToast)
 
-  if (shouldCrash) return <CrashTrigger />
+  const computed = usePortfolioStore((s) => s.computed)
+  const acoes = usePortfolioStore((s) => s.acoes)
+  const fiis = usePortfolioStore((s) => s.fiis)
+  const rendaFixa = usePortfolioStore((s) => s.rendaFixa)
+  const tesouro = usePortfolioStore((s) => s.tesouro)
+  const loadForUser = usePortfolioStore((s) => s.loadForUser)
+
+  const [draft, setDraft] = useState<EditablePositionDraft | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState<DataError | null>(null)
 
   const okCount = computed.validationRows.filter((r) => r.ok).length
   const reviewCount = computed.validationRows.length - okCount
+  const crossOkCount = computed.crossValidationRows.filter((r) => r.ok).length
+  const crossNokCount = computed.crossValidationRows.length - crossOkCount
+
+  const openEditorByRowId = (
+    classe: AssetClassCanonical,
+    sourceTable: 'cross' | 'line',
+    inconsistencyShort: string,
+    inconsistencyDetail: string,
+    rowId?: string,
+    tickerFallback?: string,
+  ) => {
+    setError(null)
+    if (classe === 'Ações') {
+      const found =
+        (rowId ? acoes.find((a) => a.id === rowId) : undefined) ??
+        acoes.find((a) => a.codigoNegociacao === tickerFallback)
+      if (!found) return
+      setDraft({
+        id: found.id,
+        classe: 'Ações',
+        sourceTable,
+        inconsistencyShort,
+        inconsistencyDetail,
+        produto: found.produto,
+        instituicao: found.instituicao,
+        codigo: found.codigoNegociacao,
+        quantidade: String(found.quantidade),
+        quantidadeDisponivel: String(found.quantidadeDisponivel),
+        quantidadeIndisponivel: String(found.quantidadeIndisponivel),
+        preco: String(found.precoFechamento),
+        valorPrincipal: (found.valorAtualizadoCents / 100).toFixed(2),
+      })
+    } else if (classe === 'FIIs') {
+      const found =
+        (rowId ? fiis.find((f) => f.id === rowId) : undefined) ??
+        fiis.find((f) => f.codigoNegociacao === tickerFallback)
+      if (!found) return
+      setDraft({
+        id: found.id,
+        classe: 'FIIs',
+        sourceTable,
+        inconsistencyShort,
+        inconsistencyDetail,
+        produto: found.produto,
+        instituicao: found.instituicao,
+        codigo: found.codigoNegociacao,
+        quantidade: String(found.quantidade),
+        quantidadeDisponivel: String(found.quantidadeDisponivel),
+        quantidadeIndisponivel: String(found.quantidadeIndisponivel),
+        preco: String(found.precoFechamento),
+        valorPrincipal: (found.valorAtualizadoCents / 100).toFixed(2),
+      })
+    } else if (classe === 'Renda Fixa') {
+      const found =
+        (rowId ? rendaFixa.find((r) => r.id === rowId) : undefined) ??
+        rendaFixa.find((r) => (r.codigo || r.produto) === tickerFallback)
+      if (!found) return
+      const precoRef = found.precoMtm ?? found.precoCurva ?? found.precoFechamento ?? 0
+      setDraft({
+        id: found.id,
+        classe: 'Renda Fixa',
+        sourceTable,
+        inconsistencyShort,
+        inconsistencyDetail,
+        produto: found.produto,
+        instituicao: found.instituicao,
+        codigo: found.codigo ?? '',
+        quantidade: String(found.quantidade),
+        quantidadeDisponivel: String(found.quantidadeDisponivel),
+        quantidadeIndisponivel: String(found.quantidadeIndisponivel),
+        preco: String(precoRef),
+        valorPrincipal: (found.valorUtilizadoCents / 100).toFixed(2),
+      })
+    } else {
+      const found =
+        (rowId ? tesouro.find((t) => t.id === rowId) : undefined) ??
+        tesouro.find((t) => t.produto === tickerFallback)
+      if (!found) return
+      const pu = found.quantidade > 0 ? found.valorBrutoCents / 100 / found.quantidade : 0
+      setDraft({
+        id: found.id,
+        classe: 'Tesouro',
+        sourceTable,
+        inconsistencyShort,
+        inconsistencyDetail,
+        produto: found.produto,
+        instituicao: found.instituicao,
+        codigo: found.codigoIsin ?? '',
+        quantidade: String(found.quantidade),
+        quantidadeDisponivel: String(found.quantidadeDisponivel),
+        quantidadeIndisponivel: String(found.quantidadeIndisponivel),
+        preco: pu.toFixed(6),
+        valorPrincipal: (found.valorAtualizadoCents / 100).toFixed(2),
+        valorAplicado: (found.valorAplicadoCents / 100).toFixed(2),
+        valorBruto: (found.valorBrutoCents / 100).toFixed(2),
+        valorLiquido: (found.valorLiquidoCents / 100).toFixed(2),
+      })
+    }
+  }
+
+  const parseNum = (v: string) => {
+    const n = Number(v.replace(',', '.'))
+    return Number.isFinite(n) ? n : 0
+  }
+
+  const handleSaveDraft = async (e: FormEvent) => {
+    e.preventDefault()
+    if (!draft || !user?.id) return
+    setSaving(true)
+    setError(null)
+    try {
+      const qtd = parseNum(draft.quantidade)
+      const qtdDisp = parseNum(draft.quantidadeDisponivel)
+      const qtdIndisp = parseNum(draft.quantidadeIndisponivel)
+      const preco = parseNum(draft.preco)
+      const valor = parseNum(draft.valorPrincipal)
+
+      if (draft.classe === 'Ações') {
+        await updatePosicaoAcaoById(draft.id, {
+          col_produto: draft.produto.trim(),
+          col_instituicao: draft.instituicao.trim(),
+          col_codigo_negociacao: draft.codigo.trim().toUpperCase(),
+          col_quantidade: qtd,
+          col_quantidade_disponivel: qtdDisp,
+          col_quantidade_indisponivel: qtdIndisp,
+          col_preco_fechamento: preco,
+          col_valor_atualizado: valor,
+        })
+      } else if (draft.classe === 'FIIs') {
+        await updatePosicaoFiiById(draft.id, {
+          col_produto: draft.produto.trim(),
+          col_instituicao: draft.instituicao.trim(),
+          col_codigo_negociacao: draft.codigo.trim().toUpperCase(),
+          col_quantidade: qtd,
+          col_quantidade_disponivel: qtdDisp,
+          col_quantidade_indisponivel: qtdIndisp,
+          col_preco_fechamento: preco,
+          col_valor_atualizado: valor,
+        })
+      } else if (draft.classe === 'Renda Fixa') {
+        await updatePosicaoRendaFixaById(draft.id, {
+          col_produto: draft.produto.trim(),
+          col_instituicao: draft.instituicao.trim(),
+          col_codigo: draft.codigo.trim() || null,
+          col_quantidade: qtd,
+          col_quantidade_disponivel: qtdDisp,
+          col_quantidade_indisponivel: qtdIndisp,
+          col_preco_fechamento: preco,
+          col_valor_fechamento: valor,
+          col_valor_utilizado: valor,
+        })
+      } else {
+        await updatePosicaoTesouroById(draft.id, {
+          col_produto: draft.produto.trim(),
+          col_instituicao: draft.instituicao.trim(),
+          col_codigo_isin: draft.codigo.trim() || null,
+          col_quantidade: qtd,
+          col_quantidade_disponivel: qtdDisp,
+          col_quantidade_indisponivel: qtdIndisp,
+          col_valor_aplicado: parseNum(draft.valorAplicado ?? '0'),
+          col_valor_bruto: parseNum(draft.valorBruto ?? draft.valorPrincipal),
+          col_valor_liquido: parseNum(draft.valorLiquido ?? draft.valorPrincipal),
+          col_valor_atualizado: valor,
+        })
+      }
+
+      const savedId = draft.id
+      const savedCode = draft.codigo.trim().toUpperCase() || draft.produto.trim()
+      const savedSource = draft.sourceTable
+
+      setDraft(null)
+      await loadForUser(user.id)
+
+      // Revalidação imediata pós-edição para feedback e atualização da tela
+      const refreshed = usePortfolioStore.getState().computed
+      const stillNok =
+        savedSource === 'line'
+          ? refreshed.validationRows.some((row) => row.id === savedId && !row.ok)
+          : refreshed.crossValidationRows.some(
+              (row) => row.ticker.toUpperCase() === savedCode && !row.ok,
+            )
+
+      pushToast({
+        message: stillNok
+          ? 'Registro salvo e revalidado: a inconsistência ainda persiste (NOK).'
+          : 'Registro salvo e revalidado: inconsistência corrigida (OK).',
+      })
+    } catch (err) {
+      setError(normalizeSupabaseError('validacao.manual_edit', err).data)
+    } finally {
+      setSaving(false)
+    }
+  }
 
   return (
     <>
-      <div className="card" style={{ padding: 12, borderColor: 'var(--c3)', background: 'var(--c3-bg)', fontSize: 13 }}>
-        Validação cruzada entre movimentação e posição está desativada por regra de negócio (Regra de Ouro nº 5). Esta tela verifica apenas coerência aritmética linha a linha (tolerância de R$ 0,02).
+      {error ? (
+        <div className="error-card" role="alert">
+          <TechnicalDetails diagnostic={toTechnicalDiagnostic(error)} defaultOpen />
+        </div>
+      ) : null}
+
+      <div
+        className="card"
+        style={{ padding: 12, borderColor: 'var(--c1)', background: 'var(--c1-bg)', fontSize: 13 }}
+      >
+        <strong>Validação cruzada movimentação × posição ativa:</strong> compara a quantidade
+        consolidada na posição atual com o saldo calculado pelo histórico de movimentações, além da
+        conferência aritmética linha a linha (tolerância de R$ 0,02). Registros{' '}
+        <strong>NOK</strong> podem ser editados manualmente clicando no ícone de lápis.
       </div>
 
       <section className="kpi-grid">
-        <KpiCard title="Linhas OK" explanation="Diferença ≤ R$ 0,02." value={String(okCount)} accent="c1" />
-        <KpiCard title="Revisar" explanation="Diferença acima de R$ 0,02." value={String(reviewCount)} accent="c2" />
-        <KpiCard title="Total verificado" explanation="Todas as linhas das 4 tabelas de posição." value={String(computed.validationRows.length)} />
+        <KpiCard title="Cruzamento OK" explanation="Posição = saldo de movimentações." value={String(crossOkCount)} accent="c1" />
+        <KpiCard title="Cruzamento NOK" explanation="Divergência entre movimentação e posição." value={String(crossNokCount)} accent={crossNokCount > 0 ? 'c5' : 'default'} />
+        <KpiCard title="Linhas OK (Qtd×Preço)" explanation="Diferença ≤ R$ 0,02." value={String(okCount)} accent="c1" />
+        <KpiCard title="Linhas NOK (Qtd×Preço)" explanation="Diferença acima de R$ 0,02." value={String(reviewCount)} accent={reviewCount > 0 ? 'c2' : 'default'} />
       </section>
 
       <Card
-        title="Conferência linha a linha (Qtd × Preço)"
-        explanation="Compara o valor esperado (Qtd × Preço; Tesouro PU = bruto ÷ qtd) com o valor informado no arquivo."
+        title="Validação cruzada — Movimentação × Posição"
+        explanation="Compara a quantidade em carteira com a quantidade acumulada no ledger de transações. Itens NOK permitem ajuste manual."
       >
-        <div className="table-wrap" style={{ maxHeight: 420, overflowY: 'auto' }}>
+        <div className="table-wrap" style={{ maxHeight: 380, overflowY: 'auto' }}>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Classe</th>
+                <th>Ticker</th>
+                <th>Qtd Posição</th>
+                <th>Qtd Movimentações</th>
+                <th>Δ Qtd</th>
+                <th>Valor Posição</th>
+                <th>Status</th>
+                <th style={{ textAlign: 'right' }}>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              {computed.crossValidationRows.length === 0 ? (
+                <tr>
+                  <td colSpan={8} style={{ textAlign: 'center', color: 'var(--text-3)' }}>
+                    Nenhuma posição carregada para validação cruzada.
+                  </td>
+                </tr>
+              ) : (
+                computed.crossValidationRows.map((r) => {
+                  const nokTip = !r.ok
+                    ? getCrossNokTooltip(r.qtdPosicao, r.qtdMovimentacoes, r.deltaQtd)
+                    : undefined
+                  const nokDetail = `Divergência entre Posição (${r.qtdPosicao}) e Movimentações (${r.qtdMovimentacoes}): Δ ${r.deltaQtd}.`
+                  return (
+                    <tr key={r.id}>
+                      <td>{r.classe}</td>
+                      <td className="mono" style={{ fontWeight: 600 }}>{r.ticker}</td>
+                      <td className="mono">{r.qtdPosicao}</td>
+                      <td className="mono">{r.qtdMovimentacoes}</td>
+                      <td className="mono">{r.deltaQtd}</td>
+                      <td className="mono">{formatCentsBRL(r.valorPosicaoCents, language)}</td>
+                      <td>
+                        <span
+                          className={`badge ${r.ok ? 'badge-primary' : 'badge-danger'}`}
+                          title={nokTip}
+                          style={!r.ok ? { cursor: 'help' } : undefined}
+                        >
+                          {r.ok ? 'OK' : 'NOK'}
+                        </span>
+                      </td>
+                      <td style={{ textAlign: 'right' }}>
+                        {!r.ok ? (
+                          <button
+                            type="button"
+                            className="btn btn-ghost btn-sm btn-icon"
+                            title="Corrigir manualmente"
+                            aria-label={`Editar ${r.ticker}`}
+                            onClick={() =>
+                              openEditorByRowId(
+                                r.classe,
+                                'cross',
+                                nokTip ?? '',
+                                nokDetail,
+                                undefined,
+                                r.ticker,
+                              )
+                            }
+                          >
+                            <Pencil size={14} />
+                          </button>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
+                    </tr>
+                  )
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+
+      <Card
+        title="Conferência linha a linha (Qtd × Preço)"
+        explanation="Compara o valor esperado (Qtd × Preço; Tesouro PU = bruto ÷ qtd) com o valor informado no arquivo. Itens NOK permitem ajuste manual."
+      >
+        <div className="table-wrap" style={{ maxHeight: 380, overflowY: 'auto' }}>
           <table className="data-table">
             <thead>
               <tr>
@@ -262,122 +582,229 @@ export function ValidacaoScreen() {
                 <th>Informado</th>
                 <th>Δ</th>
                 <th>Status</th>
+                <th style={{ textAlign: 'right' }}>Ações</th>
               </tr>
             </thead>
             <tbody>
-              {computed.validationRows.map((r) => (
-                <tr key={r.id}>
-                  <td>{r.origem}</td>
-                  <td className="mono" style={{ fontWeight: 600 }}>{r.ticker}</td>
-                  <td className="mono">{r.quantidade}</td>
-                  <td className="mono">{formatCentsBRL(r.esperadoCents, language)}</td>
-                  <td className="mono">{formatCentsBRL(r.informadoCents, language)}</td>
-                  <td className="mono">{formatCentsBRL(r.deltaCents, language)}</td>
-                  <td>
-                    <span className={`badge ${r.ok ? 'badge-primary' : 'badge-warning'}`}>
-                      {r.ok ? 'OK' : 'Revisar'}
-                    </span>
-                  </td>
-                </tr>
-              ))}
+              {computed.validationRows.map((r) => {
+                const nokTip = !r.ok ? getLineNokTooltip() : undefined
+                const nokDetail = `Esperado (Qtd × Preço): ${formatCentsBRL(r.esperadoCents, language)} · Informado: ${formatCentsBRL(r.informadoCents, language)} · Δ ${formatCentsBRL(r.deltaCents, language)} (tolerância R$ 0,02).`
+                return (
+                  <tr key={r.id}>
+                    <td>{r.origem}</td>
+                    <td className="mono" style={{ fontWeight: 600 }}>{r.ticker}</td>
+                    <td className="mono">{r.quantidade}</td>
+                    <td className="mono">{formatCentsBRL(r.esperadoCents, language)}</td>
+                    <td className="mono">{formatCentsBRL(r.informadoCents, language)}</td>
+                    <td className="mono">{formatCentsBRL(r.deltaCents, language)}</td>
+                    <td>
+                      <span
+                        className={`badge ${r.ok ? 'badge-primary' : 'badge-danger'}`}
+                        title={nokTip}
+                        style={!r.ok ? { cursor: 'help' } : undefined}
+                      >
+                        {r.ok ? 'OK' : 'NOK'}
+                      </span>
+                    </td>
+                    <td style={{ textAlign: 'right' }}>
+                      {!r.ok ? (
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm btn-icon"
+                          title="Corrigir manualmente"
+                          aria-label={`Editar ${r.ticker}`}
+                          onClick={() =>
+                            openEditorByRowId(
+                              r.origem,
+                              'line',
+                              nokTip ?? '',
+                              nokDetail,
+                              r.id,
+                              r.ticker,
+                            )
+                          }
+                        >
+                          <Pencil size={14} />
+                        </button>
+                      ) : (
+                        '—'
+                      )}
+                    </td>
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </div>
       </Card>
 
-      <Card title={t('cards.resilienceTitle')} explanation={t('cards.resilienceSubtitle')}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          <button type="button" className="btn btn-danger" onClick={() => setShouldCrash(true)}>
-            <Bug size={15} aria-hidden="true" />
-            {t('buttons.triggerRenderError')}
-          </button>
-          <button type="button" className="btn" onClick={() => setShowQueryFailure((v) => !v)}>
-            <AlertTriangle size={15} aria-hidden="true" />
-            {showQueryFailure ? t('buttons.clearQueryError') : t('buttons.triggerQueryError')}
-          </button>
+      {/* Modal de correção manual de inconsistência NOK */}
+      {draft ? (
+        <div
+          className="overlay-backdrop"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => (!saving ? setDraft(null) : undefined)}
+        >
+          <div className="overlay-panel" style={{ maxWidth: 520 }} onClick={(e) => e.stopPropagation()}>
+            <div className="overlay-header">
+              <h2 style={{ fontSize: 16 }}>
+                Ajuste manual ({draft.classe} · {draft.codigo || draft.produto})
+              </h2>
+              <button
+                type="button"
+                className="btn btn-ghost btn-icon"
+                onClick={() => setDraft(null)}
+                disabled={saving}
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <form onSubmit={(e) => void handleSaveDraft(e)} className="overlay-body">
+              <div
+                role="note"
+                aria-label="Inconsistência apontada"
+                style={{
+                  padding: '10px 12px',
+                  borderRadius: 'var(--radius-sm)',
+                  border: '1px solid var(--c5)',
+                  background: 'var(--c5-bg)',
+                  fontSize: 12.5,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 3,
+                }}
+              >
+                <strong style={{ color: 'var(--c5)' }}>
+                  Inconsistência apontada: {draft.inconsistencyShort}
+                </strong>
+                <span style={{ color: 'var(--text-1)' }}>{draft.inconsistencyDetail}</span>
+              </div>
+
+              <label className="field">
+                <span className="field-label">Produto</span>
+                <input
+                  className="input"
+                  value={draft.produto}
+                  onChange={(e) => setDraft({ ...draft, produto: e.target.value })}
+                  required
+                />
+              </label>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                <label className="field">
+                  <span className="field-label">Código / Ticker / ISIN</span>
+                  <input
+                    className="input mono"
+                    value={draft.codigo}
+                    onChange={(e) => setDraft({ ...draft, codigo: e.target.value })}
+                  />
+                </label>
+                <label className="field">
+                  <span className="field-label">Instituição</span>
+                  <input
+                    className="input"
+                    value={draft.instituicao}
+                    onChange={(e) => setDraft({ ...draft, instituicao: e.target.value })}
+                    required
+                  />
+                </label>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+                <label className="field">
+                  <span className="field-label">Quantidade</span>
+                  <input
+                    className="input mono"
+                    value={draft.quantidade}
+                    onChange={(e) => setDraft({ ...draft, quantidade: e.target.value })}
+                    required
+                  />
+                </label>
+                <label className="field">
+                  <span className="field-label">Qtd Disponível</span>
+                  <input
+                    className="input mono"
+                    value={draft.quantidadeDisponivel}
+                    onChange={(e) => setDraft({ ...draft, quantidadeDisponivel: e.target.value })}
+                  />
+                </label>
+                <label className="field">
+                  <span className="field-label">Qtd Indisponível</span>
+                  <input
+                    className="input mono"
+                    value={draft.quantidadeIndisponivel}
+                    onChange={(e) => setDraft({ ...draft, quantidadeIndisponivel: e.target.value })}
+                  />
+                </label>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                <label className="field">
+                  <span className="field-label">Preço / PU</span>
+                  <input
+                    className="input mono"
+                    value={draft.preco}
+                    onChange={(e) => setDraft({ ...draft, preco: e.target.value })}
+                  />
+                </label>
+                <label className="field">
+                  <span className="field-label">Valor Atualizado / Utilizado (R$)</span>
+                  <input
+                    className="input mono"
+                    value={draft.valorPrincipal}
+                    onChange={(e) => setDraft({ ...draft, valorPrincipal: e.target.value })}
+                    required
+                  />
+                </label>
+              </div>
+
+              {draft.classe === 'Tesouro' ? (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+                  <label className="field">
+                    <span className="field-label">Valor Aplicado</span>
+                    <input
+                      className="input mono"
+                      value={draft.valorAplicado ?? '0'}
+                      onChange={(e) => setDraft({ ...draft, valorAplicado: e.target.value })}
+                    />
+                  </label>
+                  <label className="field">
+                    <span className="field-label">Valor Bruto</span>
+                    <input
+                      className="input mono"
+                      value={draft.valorBruto ?? '0'}
+                      onChange={(e) => setDraft({ ...draft, valorBruto: e.target.value })}
+                    />
+                  </label>
+                  <label className="field">
+                    <span className="field-label">Valor Líquido</span>
+                    <input
+                      className="input mono"
+                      value={draft.valorLiquido ?? '0'}
+                      onChange={(e) => setDraft({ ...draft, valorLiquido: e.target.value })}
+                    />
+                  </label>
+                </div>
+              ) : null}
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => setDraft(null)}
+                  disabled={saving}
+                >
+                  Cancelar
+                </button>
+                <button type="submit" className="btn btn-primary" disabled={saving}>
+                  {saving ? 'Salvando...' : 'Salvar ajuste'}
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
-
-        {showQueryFailure ? (
-          <div className="error-card" style={{ marginTop: 14 }} role="alert">
-            <div style={{ fontWeight: 600 }}>{t('errors.loadFail')}</div>
-            <TechnicalDetails
-              defaultOpen
-              diagnostic={{
-                queryOrContext: 'rpc:tb_posicoes_select',
-                code: 'PGRST_SIMULATED_503',
-                message: 'upstream request timeout on tb_posicoes',
-              }}
-              onRetry={() => setShowQueryFailure(false)}
-            />
-          </div>
-        ) : null}
-      </Card>
-    </>
-  )
-}
-
-/* ---------- 4. Série Histórica (§5 Módulo 07) ---------- */
-
-export function SerieHistoricaScreen() {
-  const language = usePreferencesStore((s) => s.language)
-  const computed = usePortfolioStore((s) => s.computed)
-
-  const chartData = computed.evolution.map((p) => ({
-    label: formatDateLocale(p.dateIso, language),
-    Patrimonio: Number((p.patrimonioCents / 100).toFixed(2)),
-    Custo: Number((p.custoAcumuladoCents / 100).toFixed(2)),
-    Aporte: Number((p.aporteAcumuladoCents / 100).toFixed(2)),
-  }))
-
-  return (
-    <>
-      <section className="kpi-grid">
-        <KpiCard
-          title="Snapshots na série"
-          explanation="Total de fotos históricas registradas."
-          value={String(computed.evolution.length)}
-        />
-        <KpiCard
-          title="Retorno do período (Dietz)"
-          explanation="(PT_fim − PT_ini − F) ÷ (PT_ini + F/2); requer ≥ 2 snapshots."
-          value={
-            computed.metrics.dietzPct !== null
-              ? formatPercent(computed.metrics.dietzPct, 'default', language)
-              : '—'
-          }
-          accent="c1"
-        />
-      </section>
-
-      <Card
-        title="Evolução patrimonial (3 séries)"
-        explanation="Patrimônio, Custo acumulado e Aporte líquido acumulado por snapshot."
-      >
-        {chartData.length <= 1 ? (
-          <p style={{ fontSize: 13, color: 'var(--text-2)', marginBottom: 12 }}>
-            {chartData.length === 0
-              ? 'Nenhum snapshot carregado ainda.'
-              : 'Apenas 1 snapshot disponível. Importe novas posições ao longo do tempo para acompanhar a curva e o retorno Dietz.'}
-          </p>
-        ) : null}
-
-        {chartData.length > 0 ? (
-          <div style={{ width: '100%', height: 300 }}>
-            <ResponsiveContainer>
-              <LineChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--line-1)" />
-                <XAxis dataKey="label" stroke="var(--text-2)" fontSize={12} />
-                <YAxis stroke="var(--text-2)" fontSize={12} />
-                <Tooltip />
-                <Legend />
-                <Line type="monotone" dataKey="Patrimonio" name="Patrimônio" stroke="var(--c1)" strokeWidth={2} />
-                <Line type="monotone" dataKey="Custo" name="Custo acumulado" stroke="var(--c3)" strokeWidth={2} />
-                <Line type="monotone" dataKey="Aporte" name="Aporte líquido" stroke="var(--c2)" strokeWidth={2} />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        ) : null}
-      </Card>
+      ) : null}
     </>
   )
 }

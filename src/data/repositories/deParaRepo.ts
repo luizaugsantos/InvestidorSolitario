@@ -214,3 +214,72 @@ export async function replaceAllDeParaMovimentacoes(
   if (error) throw normalizeSupabaseError(consulta, error)
   return upsertDeParaMovimentacoes(items)
 }
+
+export async function updateDeParaAtivoById(
+  id: string,
+  input: Omit<DeParaAtivoInput, 'col_usuario_id'>,
+): Promise<void> {
+  const consulta = 'tb_depara_ativos.update'
+  const client = requireSupabase(consulta)
+  const empresa = input.col_empresa ?? ''
+  const { error } = await client
+    .from('tb_depara_ativos')
+    .update({
+      col_produto: input.col_produto,
+      col_produto_norm: normalizeKey(input.col_produto),
+      col_ticker: input.col_ticker,
+      col_ticker_norm: normalizeKey(input.col_ticker),
+      col_nome_produto: input.col_nome_produto ?? null,
+      col_tipo: input.col_tipo ?? null,
+      col_setor: input.col_setor ?? null,
+      col_segmento: input.col_segmento ?? null,
+      col_empresa: empresa,
+      col_empresa_norm: normalizeKey(empresa),
+      col_origem: input.col_origem ?? 'usuario',
+    })
+    .eq('col_id', id)
+  if (error) throw normalizeSupabaseError(consulta, error)
+}
+
+export async function updateDeParaInstituicaoById(
+  id: string,
+  input: Omit<DeParaInstituicaoInput, 'col_usuario_id'>,
+): Promise<void> {
+  const consulta = 'tb_depara_instituicoes.update'
+  const client = requireSupabase(consulta)
+  const { error } = await client
+    .from('tb_depara_instituicoes')
+    .update({
+      col_instituicao: input.col_instituicao,
+      col_instituicao_norm: normalizeKey(input.col_instituicao),
+      col_corretora: input.col_corretora,
+      col_origem: input.col_origem ?? 'usuario',
+    })
+    .eq('col_id', id)
+  if (error) throw normalizeSupabaseError(consulta, error)
+}
+
+export async function updateDeParaMovimentacaoById(
+  id: string,
+  input: Omit<DeParaMovimentacaoInput, 'col_usuario_id'>,
+): Promise<void> {
+  const consulta = 'tb_depara_movimentacoes.update'
+  const client = requireSupabase(consulta)
+  const { error } = await client
+    .from('tb_depara_movimentacoes')
+    .update({
+      col_tipo: input.col_tipo,
+      col_tipo_norm: normalizeKey(input.col_tipo),
+      col_movimentacao: input.col_movimentacao,
+      col_movimentacao_norm: normalizeKey(input.col_movimentacao),
+      col_categoria: input.col_categoria ?? null,
+      col_afeta_caixa: input.col_afeta_caixa ?? null,
+      col_afeta_qtde: input.col_afeta_qtde ?? null,
+      col_afeta_pm: input.col_afeta_pm ?? null,
+      col_afeta_ir: input.col_afeta_ir ?? null,
+      col_observacao: input.col_observacao ?? null,
+      col_origem: input.col_origem ?? 'usuario',
+    })
+    .eq('col_id', id)
+  if (error) throw normalizeSupabaseError(consulta, error)
+}

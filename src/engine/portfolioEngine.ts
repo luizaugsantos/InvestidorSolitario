@@ -303,6 +303,17 @@ export interface ValidationRow {
   readonly ok: boolean
 }
 
+export interface CrossValidationRow {
+  readonly id: string
+  readonly ticker: string
+  readonly classe: AssetClassCanonical
+  readonly qtdPosicao: number
+  readonly qtdMovimentacoes: number
+  readonly deltaQtd: number
+  readonly valorPosicaoCents: number
+  readonly ok: boolean
+}
+
 export interface MonthlyFlowPoint {
   readonly month: string // YYYY-MM
   readonly comprasCents: number
@@ -387,6 +398,7 @@ export interface EngineOutput {
   readonly monthlyFlows: readonly MonthlyFlowPoint[]
   readonly evolution: readonly EvolutionPoint[]
   readonly validationRows: readonly ValidationRow[]
+  readonly crossValidationRows: readonly CrossValidationRow[]
   readonly alerts: readonly PortfolioAlert[]
   readonly pendingCount: number
   readonly rawPositionRowCount: number
@@ -1062,6 +1074,23 @@ export function computePortfolio(input: EngineInput): EngineOutput {
   const allAssetsUnfiltered = buildAssetList(false)
   const assets = buildAssetList(true)
 
+  // Validação cruzada movimentação × posição (ativa na aba Validação)
+  const crossValidationRows: CrossValidationRow[] = allAssetsUnfiltered.map((a) => {
+    const ledger = ledgerByTicker.get(normalizeKey(a.ticker))
+    const qtdMov = ledger?.qtd ?? 0
+    const deltaQtd = Number((a.quantidade - qtdMov).toFixed(8))
+    return {
+      id: `cross:${a.key}`,
+      ticker: a.ticker,
+      classe: a.classe,
+      qtdPosicao: a.quantidade,
+      qtdMovimentacoes: qtdMov,
+      deltaQtd,
+      valorPosicaoCents: a.valorAtualCents,
+      ok: Math.abs(deltaQtd) <= 0.0001,
+    }
+  })
+
   // 5. Métricas agregadas (§4)
   const patrimonioCents = assets.reduce((acc, a) => acc + a.valorAtualCents, 0)
   const rvCents = assets
@@ -1343,10 +1372,33 @@ export function computePortfolio(input: EngineInput): EngineOutput {
       rendimentosCents: v.rendimentosCents,
     }))
 
-  // 8. Alertas clicáveis (somente para telas existentes — Módulo 08 §8)
-  const pendingTxCount = allTransactionsEnriched.filter((tx) => tx.isPending).length
-  const unclassifiedAssetsCount = allAssetsUnfiltered.filter((a) => !a.isClassified).length
-  const pendingCount = pendingTxCount + unclassifiedAssetsCount
+  // 8. Alertas clicáveis — contagem apenas de pendências distintas nos 3 mapas DE PARA
+  const distinctPendingMovKeys = new Set<string>()
+  for (const tx of allTransactionsEnriched) {
+    if (!tx.isPending) continue
+    const tNorm = normalizeKey(tx.entradaSaida).includes('deb') ? 'Debito' : 'Credito'
+    distinctPendingMovKeys.add(`${tNorm}|${normalizeKey(tx.movimentacao)}`)
+  }
+  const distinctUnclassifiedAssetKeys = new Set<string>()
+  for (const a of allAssetsUnfiltered) {
+    if (!a.isClassified) {
+      distinctUnclassifiedAssetKeys.add(`${normalizeKey(a.ticker)}|${normalizeKey(a.produtoOriginal)}`)
+    }
+  }
+  const mappedInstKeys = new Set(input.deParaInstituicoes.map((r) => normalizeKey(r.instituicao)))
+  const distinctPendingInstKeys = new Set<string>()
+  for (const a of allAssetsUnfiltered) {
+    for (const c of a.custody) {
+      const k = normalizeKey(c.instituicao)
+      if (k && !mappedInstKeys.has(k)) distinctPendingInstKeys.add(k)
+    }
+  }
+  for (const tx of allTransactionsEnriched) {
+    const k = normalizeKey(tx.instituicao)
+    if (k && !mappedInstKeys.has(k)) distinctPendingInstKeys.add(k)
+  }
+  const pendingCount =
+    distinctPendingMovKeys.size + distinctUnclassifiedAssetKeys.size + distinctPendingInstKeys.size
 
   const alerts: PortfolioAlert[] = []
   if (pendingCount > 0) {
@@ -1364,7 +1416,16 @@ export function computePortfolio(input: EngineInput): EngineOutput {
       severity: 'warning',
       title: `Concentração por emissor (${maiorConcentracaoPct.toFixed(1)}%)`,
       detail: 'Um único emissor representa mais de 25% da carteira filtrada.',
-      targetPath: '/analises/outros-kpis',
+      targetPath: '/analise-avancada/risco-concentracao',
+    })
+  }
+  if (fgcDescobertoCents > 0) {
+    alerts.push({
+      id: 'fgc-descoberto',
+      severity: 'warning',
+      title: 'Exposição acima do limite FGC',
+      detail: 'Há valores de Renda Fixa acima de R$ 250 mil por emissor.',
+      targetPath: '/analise-avancada/risco-concentracao',
     })
   }
   if (maiorCustodiantePct > 70 && brokerTotals.size > 1) {
@@ -1373,7 +1434,7 @@ export function computePortfolio(input: EngineInput): EngineOutput {
       severity: 'info',
       title: `Custódia concentrada (${maiorCustodiantePct.toFixed(1)}%)`,
       detail: 'Grande parte do patrimônio está concentrada em uma única corretora.',
-      targetPath: '/analises/outros-kpis',
+      targetPath: '/analise-avancada/risco-concentracao',
     })
   }
   const belowPmCount = assets.filter((a) => a.latentePct !== null && a.latentePct < 0).length
@@ -1382,8 +1443,8 @@ export function computePortfolio(input: EngineInput): EngineOutput {
       id: 'ativos-abaixo-pm',
       severity: 'info',
       title: `${belowPmCount} ativo(s) abaixo do preço médio`,
-      detail: 'Clique para revisar posições e PM em Ativos Agregados.',
-      targetPath: '/analises/ativos-agregados',
+      detail: 'Clique para revisar posições e PM em Preço Médio.',
+      targetPath: '/analise-avancada/preco-medio',
     })
   }
   if (gapsCount > 0) {
@@ -1391,8 +1452,8 @@ export function computePortfolio(input: EngineInput): EngineOutput {
       id: 'gaps-vencimento',
       severity: 'info',
       title: `${gapsCount} ano(s) sem vencimento na escada`,
-      detail: 'Consulte o grupo Prazos em Outros KPIs.',
-      targetPath: '/analises/outros-kpis',
+      detail: 'Clique para consultar a escada de vencimentos em Prazos.',
+      targetPath: '/analise-avancada/prazos',
     })
   }
 
@@ -1457,6 +1518,7 @@ export function computePortfolio(input: EngineInput): EngineOutput {
     monthlyFlows,
     evolution,
     validationRows,
+    crossValidationRows,
     alerts,
     pendingCount,
     rawPositionRowCount:

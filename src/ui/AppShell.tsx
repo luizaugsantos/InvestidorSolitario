@@ -1,11 +1,17 @@
 import {
+  BarChart3,
   ChevronDown,
   ChevronRight,
+  Database,
   Download,
+  GitCompare,
   HelpCircle,
   LogOut,
   Menu,
+  Settings,
+  SlidersHorizontal,
   Trash2,
+  TrendingUp,
   X,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -13,6 +19,7 @@ import { useTranslation } from 'react-i18next'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../data/authStore'
 import {
+  ADVANCED_ANALYSIS_ITEMS,
   AUTH_ROUTES,
   CONFIG_SUBGROUPS,
   VISUAL_ANALYSIS_ITEMS,
@@ -41,6 +48,7 @@ export function AppShell() {
   const authProfile = useAuthStore((s) => s.profile)
   const logout = useAuthStore((s) => s.logout)
   const [deleteModalOpen, setDeleteModalOpen] = useState(false)
+  const isDemoUser = (authUser?.email ?? '').toLowerCase() === 'demo@b3.app'
 
   const loadedForUserId = usePortfolioStore((s) => s.loadedForUserId)
   const loadForUser = usePortfolioStore((s) => s.loadForUser)
@@ -64,6 +72,7 @@ export function AppShell() {
       .join('') || 'IS'
 
   const [visualExpanded, setVisualExpanded] = useState(true)
+  const [advancedExpanded, setAdvancedExpanded] = useState(true)
   const [configExpanded, setConfigExpanded] = useState(true)
   const [openSubgroups, setOpenSubgroups] = useState<Record<string, boolean>>({
     'dados-upload': true,
@@ -72,7 +81,7 @@ export function AppShell() {
   })
 
   const currentLeaf = findNavLeafByPath(location.pathname)
-  const showFilterBar = currentLeaf?.section === 'visual'
+  const showFilterBar = currentLeaf?.section === 'visual' || currentLeaf?.section === 'advanced'
 
   useEffect(() => {
     setSidebarOpen(false)
@@ -107,7 +116,10 @@ export function AppShell() {
             <span className="brand-dot" aria-hidden="true">
               IS
             </span>
-            <span>{t('app.name')}</span>
+            <span className="brand-text">
+              <span className="brand-name">{t('app.name')}</span>
+              <span className="brand-signature">Luiz Augusto(pretobdv)</span>
+            </span>
           </div>
           <button
             type="button"
@@ -120,6 +132,7 @@ export function AppShell() {
         </div>
 
         <nav className="sidebar-nav">
+          {/* Nível 1: Menu Principal — Análises Visuais */}
           <div className="nav-group">
             <button
               type="button"
@@ -127,25 +140,65 @@ export function AppShell() {
               onClick={() => setVisualExpanded((v) => !v)}
               aria-expanded={visualExpanded}
             >
-              <span>{t('nav.groups.analisesVisuais')}</span>
+              <span className="nav-group-title">
+                <BarChart3 size={15} style={{ color: 'var(--c1)' }} aria-hidden="true" />
+                <span>{t('nav.groups.analisesVisuais')}</span>
+              </span>
               {visualExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
             </button>
 
-            {visualExpanded
-              ? VISUAL_ANALYSIS_ITEMS.map((item) => (
+            {visualExpanded ? (
+              <div className="nav-group-items">
+                {VISUAL_ANALYSIS_ITEMS.map((item) => (
                   <NavLink
                     key={item.id}
                     to={item.path}
                     className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
                   >
                     <span className="nav-link-inner">
+                      <span className="nav-bullet" aria-hidden="true" />
                       <span className="nav-link-label">{t(item.labelKey)}</span>
                     </span>
                   </NavLink>
-                ))
-              : null}
+                ))}
+              </div>
+            ) : null}
           </div>
 
+          {/* Nível 1: Menu Principal — Análise Avançada */}
+          <div className="nav-group">
+            <button
+              type="button"
+              className="nav-group-btn"
+              onClick={() => setAdvancedExpanded((v) => !v)}
+              aria-expanded={advancedExpanded}
+            >
+              <span className="nav-group-title">
+                <TrendingUp size={15} style={{ color: 'var(--c4)' }} aria-hidden="true" />
+                <span>{t('nav.groups.analiseAvancada')}</span>
+              </span>
+              {advancedExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+            </button>
+
+            {advancedExpanded ? (
+              <div className="nav-group-items">
+                {ADVANCED_ANALYSIS_ITEMS.map((item) => (
+                  <NavLink
+                    key={item.id}
+                    to={item.path}
+                    className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+                  >
+                    <span className="nav-link-inner">
+                      <span className="nav-bullet" aria-hidden="true" />
+                      <span className="nav-link-label">{t(item.labelKey)}</span>
+                    </span>
+                  </NavLink>
+                ))}
+              </div>
+            ) : null}
+          </div>
+
+          {/* Nível 1: Menu Principal — Configurações */}
           <div className="nav-group">
             <button
               type="button"
@@ -153,35 +206,52 @@ export function AppShell() {
               onClick={() => setConfigExpanded((v) => !v)}
               aria-expanded={configExpanded}
             >
-              <span>{t('nav.groups.configuracoes')}</span>
+              <span className="nav-group-title">
+                <Settings size={15} style={{ color: 'var(--c3)' }} aria-hidden="true" />
+                <span>{t('nav.groups.configuracoes')}</span>
+              </span>
               {configExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
             </button>
 
-            {configExpanded
-              ? CONFIG_SUBGROUPS.map((subgroup) => {
+            {configExpanded ? (
+              <div className="nav-group-items">
+                {CONFIG_SUBGROUPS.map((subgroup) => {
                   const isOpen = openSubgroups[subgroup.id] ?? true
+                  const SubgroupIcon =
+                    subgroup.id === 'dados-upload'
+                      ? Database
+                      : subgroup.id === 'de-para'
+                        ? GitCompare
+                        : SlidersHorizontal
                   return (
                     <div key={subgroup.id} className="nav-subgroup">
+                      {/* Nível 2: Sub-menu */}
                       <button
                         type="button"
                         className="nav-subgroup-btn"
                         onClick={() => toggleSubgroup(subgroup.id)}
                         aria-expanded={isOpen}
                       >
-                        <span>{t(subgroup.labelKey)}</span>
+                        <span className="nav-subgroup-title">
+                          <SubgroupIcon size={13} style={{ color: 'var(--text-2)' }} aria-hidden="true" />
+                          <span>{t(subgroup.labelKey)}</span>
+                        </span>
                         {isOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
                       </button>
 
-                      {isOpen
-                        ? subgroup.items.map((item) => (
+                      {/* Nível 3: Sub-sub-menu */}
+                      {isOpen ? (
+                        <div className="nav-subitems">
+                          {subgroup.items.map((item) => (
                             <NavLink
                               key={item.id}
                               to={item.path}
                               className={({ isActive }) =>
-                                `nav-link${isActive ? ' active' : ''}`
+                                `nav-link nav-link-leaf-l3${isActive ? ' active' : ''}`
                               }
                             >
                               <span className="nav-link-inner">
+                                <span className="nav-bullet" aria-hidden="true" />
                                 <span className="nav-link-label">{t(item.labelKey)}</span>
                               </span>
                               {item.showPendingBadge && pendingDeParaCount > 0 ? (
@@ -195,12 +265,14 @@ export function AppShell() {
                                 </span>
                               ) : null}
                             </NavLink>
-                          ))
-                        : null}
+                          ))}
+                        </div>
+                      ) : null}
                     </div>
                   )
-                })
-              : null}
+                })}
+              </div>
+            ) : null}
           </div>
         </nav>
 
@@ -215,15 +287,7 @@ export function AppShell() {
             </div>
           </div>
 
-          <div className="sidebar-footer-actions">
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={() => pushToast({ message: t('toasts.backupSoon') })}
-            >
-              <Download size={13} aria-hidden="true" />
-              {t('nav.footer.backup')}
-            </button>
+          {isDemoUser ? (
             <button
               type="button"
               className="btn btn-sm"
@@ -235,16 +299,40 @@ export function AppShell() {
               <LogOut size={13} aria-hidden="true" />
               {t('nav.footer.signOut')}
             </button>
-          </div>
+          ) : (
+            <>
+              <div className="sidebar-footer-actions">
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => pushToast({ message: t('toasts.backupSoon') })}
+                >
+                  <Download size={13} aria-hidden="true" />
+                  {t('nav.footer.backup')}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => {
+                    clearOnLogout()
+                    void logout(false).then(() => navigate(AUTH_ROUTES.login, { replace: true }))
+                  }}
+                >
+                  <LogOut size={13} aria-hidden="true" />
+                  {t('nav.footer.signOut')}
+                </button>
+              </div>
 
-          <button
-            type="button"
-            className="btn btn-sm btn-danger"
-            onClick={() => setDeleteModalOpen(true)}
-          >
-            <Trash2 size={13} aria-hidden="true" />
-            {t('nav.footer.deleteAccount')}
-          </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-danger"
+                onClick={() => setDeleteModalOpen(true)}
+              >
+                <Trash2 size={13} aria-hidden="true" />
+                {t('nav.footer.deleteAccount')}
+              </button>
+            </>
+          )}
         </footer>
       </aside>
 

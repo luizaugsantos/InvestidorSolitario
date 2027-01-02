@@ -101,7 +101,10 @@ function AuthLayout({
           <span className="brand-dot" aria-hidden="true">
             IS
           </span>
-          <span>{t('app.name')}</span>
+          <span className="brand-text">
+            <span className="brand-name">{t('app.name')}</span>
+            <span className="brand-signature">Luiz Augusto(pretobdv)</span>
+          </span>
         </div>
 
         <div className="header-actions">

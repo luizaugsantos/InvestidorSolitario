@@ -7,6 +7,7 @@
   "nav": {
     "groups": {
       "analisesVisuais": "Visual Analysis",
+      "analiseAvancada": "Advanced Analysis",
       "configuracoes": "Settings"
     },
     "subgroups": {
@@ -21,6 +22,11 @@
       "ativosAgregados": "Aggregated Assets",
       "aportesLucro": "Contributions & Profit",
       "outrosKpis": "Other KPIs",
+      "precoMedio": "Average Cost",
+      "rendaFixaTesouro": "Fixed Income & Treasury",
+      "prazos": "Maturities",
+      "rendaProventos": "Income & Dividends",
+      "riscoConcentracao": "Risk & Concentration",
       "arquivosSnapshots": "Files & Snapshots",
       "transacoes": "Transactions",
       "pendenciasDePara": "DE PARA Pending",
@@ -29,8 +35,7 @@
       "tiposMovimentacao": "Transaction Types",
       "regrasLimpeza": "Rules & Cleanup",
       "consolidacao": "Consolidation",
-      "validacao": "Validation",
-      "serieHistorica": "Historical Series"
+      "validacao": "Validation"
     },
     "footer": {
       "guestName": "Local session",
@@ -59,6 +64,21 @@
     "outrosKpis": {
       "summary": "Complementary aggregate indicators: projected income, immediate liquidity, HHI, FGC, and duration."
     },
+    "precoMedio": {
+      "summary": "Weighted average cost, unrealized and realized gains, and profit/loss ranking."
+    },
+    "rendaFixaTesouro": {
+      "summary": "Fixed income and Treasury bonds breakdown, indexers, annual carry, and implied tax rate."
+    },
+    "prazos": {
+      "summary": "Maturity ladder, duration, liquidity buckets, and projected cash flow at maturity."
+    },
+    "rendaProventos": {
+      "summary": "Monthly dividend history, dividend yield, yield on cost, and projected future income."
+    },
+    "riscoConcentracao": {
+      "summary": "Concentration by asset, sector, issuer, custodian, HHI index, and FGC coverage."
+    },
     "arquivosSnapshots": {
       "summary": "Upload B3 XLSX spreadsheets (positions & transactions) and review snapshots."
     },
@@ -84,10 +104,7 @@
       "summary": "Reprocess and consolidate portfolio state from raw imports and DE PARA."
     },
     "validacao": {
-      "summary": "Integrity checks, diagnostics, and UI resilience testing."
-    },
-    "serieHistorica": {
-      "summary": "Build and review historical portfolio time series."
+      "summary": "Integrity checks, cross-validation, and manual correction of inconsistencies."
     }
   },
   "kpi": {

@@ -47,6 +47,7 @@ interface QueuedFileItem {
 export function ArquivosSnapshotsScreen() {
   const user = useAuthStore((s) => s.user)
   const profile = useAuthStore((s) => s.profile)
+  const isDemoUser = (user?.email ?? '').toLowerCase() === 'demo@b3.app'
   const language = usePreferencesStore((s) => s.language)
   const pushToast = useUiStore((s) => s.pushToast)
 
@@ -421,18 +422,22 @@ export function ArquivosSnapshotsScreen() {
         explanation="Posição substitui as 4 tabelas via RPC atômica + snapshot; Movimentações fazem upsert pela chave de 5 campos."
         headerAction={
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-            <button type="button" className="btn btn-sm" onClick={handleDownloadBackup}>
-              <Download size={13} aria-hidden="true" />
-              Backup JSON
-            </button>
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={() => backupInputRef.current?.click()}
-            >
-              <Upload size={13} aria-hidden="true" />
-              Importar backup
-            </button>
+            {!isDemoUser ? (
+              <>
+                <button type="button" className="btn btn-sm" onClick={handleDownloadBackup}>
+                  <Download size={13} aria-hidden="true" />
+                  Backup JSON
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => backupInputRef.current?.click()}
+                >
+                  <Upload size={13} aria-hidden="true" />
+                  Importar backup
+                </button>
+              </>
+            ) : null}
             <button type="button" className="btn btn-sm" onClick={() => void handleRestoreExample()}>
               <RotateCcw size={13} aria-hidden="true" />
               Restaurar exemplo

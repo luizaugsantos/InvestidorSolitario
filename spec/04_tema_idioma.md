@@ -8,7 +8,7 @@ Seletores em **todas as telas, inclusive login/cadastro/confirmação**, sem aut
 ## 2. Tema
 **Claro / Escuro / Sistema** no cabeçalho (telas de auth: canto superior direito). Padrão = **Claro (`light`)**; no modo Sistema usa `prefers-color-scheme` com fallback claro; escolha explícita sobrepõe.
 Persistência: `investidorsolitario.tema` no `localStorage` (independe de conta; sobrevive a logout); logado, também em `tb_preferencias.col_tema`.
-Script inline no `index.html` aplicando `data-theme` **antes do bundle** + tokens CSS. **AA** nos 2 temas; semânticas preservadas, incluindo **âmbar de filtro ativo**. `prefers-reduced-motion` respeitado. Ajuda e Detalhes técnicos seguem o tema.
+Script inline no `index.html` aplicando `data-theme` **antes do bundle** + tokens CSS da paleta **Fintech Moderna (Slate + Esmeralda)** (Claro: canvas `#F8FAFC`, sidebar `#F1F5F9`, cards `#FFFFFF`, bordas `#E2E8F0`, texto `#0F172A`/`#475569`, destaque `#059669`, secundário `#2563EB`; Escuro: canvas `#0B0F19`, sidebar `#111827`, cards `#151D2E`, bordas `#263147`, texto `#F8FAFC`/`#94A3B8`, destaque `#10B981`, secundário `#38BDF8`). **AA** nos 2 temas; semânticas preservadas, incluindo **âmbar de filtro ativo**. `prefers-reduced-motion` respeitado. Ajuda e Detalhes técnicos seguem o tema.
 
 ## 3. Idioma (react-i18next)
 **pt-BR (padrão), en, es**. Recursos em `src/i18n/{pt-BR,en-US,es-ES}.json`; chaves estáveis; **zero hardcoded**; `fallbackLng:'pt-BR'`; atualizar `document.documentElement.lang`.
@@ -21,8 +21,8 @@ Trocar idioma não recalcula nem altera filtros/aba/estado. Layout suporta expan
 Números/%: pt-BR/es `1.234,56`; en `1,234.56`. Datas: pt-BR/es DD/MM/AAAA; en MM/DD/AAAA. Moeda **BRL**. Plurais via i18next (incluindo o contador de reenvio). Armazenamento inalterado (ISO/centavos).
 
 ### 3.2 Namespaces de chaves (completar nos 3 idiomas)
-`app` (`name` = **InvestidorSolitario**) · `nav` (inclui **Análises Visuais**, **Outros KPIs**) · `screens` · `kpi` (+`.explain`) · `cards` · `table` · `filters` · `buttons` (inclui **Ajuda**, **Reenviar link**) · **`auth`** (login, cadastro, **`auth.pending.*`**, **`auth.verify.*`**) · `recovery` · `modals` · `toasts` · `errors` (`loadFail`, `techDetails`, `query`, `code`, `message`, `sessionExpired`, **`emailNotConfirmed`**, **`linkExpired`**, **`sendRateLimit`**) · `upload` · `prefs` · `notes` · **`docs`**.
-**Não criar chaves das telas removidas.**
+`app` (`name` = **InvestidorSolitario**) · `nav` (inclui **Análises Visuais**, **Análise Avançada** com suas 5 sub-abas e **Outros KPIs**) · `screens` · `kpi` (+`.explain`) · `cards` · `table` · `filters` · `buttons` (inclui **Ajuda**, **Reenviar link**) · **`auth`** (login, cadastro, **`auth.pending.*`**, **`auth.verify.*`**) · `recovery` · `modals` · `toasts` · `errors` (`loadFail`, `techDetails`, `query`, `code`, `message`, `sessionExpired`, **`emailNotConfirmed`**, **`linkExpired`**, **`sendRateLimit`**) · `upload` · `prefs` · `notes` · **`docs`**.
+**Não criar chaves da tela removida (Série Histórica).**
 
 ### 3.3 Textos canônicos pt-BR (traduzir para en/es)
 **Verificação de e-mail (novo):**

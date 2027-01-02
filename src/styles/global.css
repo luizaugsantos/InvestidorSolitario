@@ -96,14 +96,22 @@ textarea {
   font-weight: 500;
   font-size: 13px;
   cursor: pointer;
+  box-shadow: var(--shadow-float);
   transition: background var(--transition-fast), border-color var(--transition-fast),
-    transform var(--transition-fast);
+    transform var(--transition-fast), box-shadow var(--transition-fast);
   white-space: nowrap;
 }
 
 .btn:hover:not(:disabled) {
   background: var(--surface-3);
   border-color: var(--text-3);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-float-hover);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn:disabled {
@@ -139,12 +147,15 @@ textarea {
   background: transparent;
   border-color: transparent;
   color: var(--text-2);
+  box-shadow: none;
 }
 
 .btn-ghost:hover:not(:disabled) {
   background: var(--surface-2);
   color: var(--text-1);
   border-color: transparent;
+  transform: none;
+  box-shadow: none;
 }
 
 .btn-sm {
@@ -325,7 +336,13 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-float);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-float-hover);
 }
 
 .kpi-value {

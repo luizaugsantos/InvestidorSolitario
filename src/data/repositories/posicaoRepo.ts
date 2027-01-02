@@ -270,3 +270,43 @@ export async function deleteSnapshotById(snapshotId: string): Promise<void> {
   const { error } = await client.from('tb_snapshots').delete().eq('col_id', snapshotId)
   if (error) throw normalizeSupabaseError(consulta, error)
 }
+
+export async function updatePosicaoAcaoById(
+  id: string,
+  patch: Database['public']['Tables']['tb_posicao_acoes']['Update'],
+): Promise<void> {
+  const consulta = 'tb_posicao_acoes.update'
+  const client = requireSupabase(consulta)
+  const { error } = await client.from('tb_posicao_acoes').update(patch).eq('col_id', id)
+  if (error) throw normalizeSupabaseError(consulta, error)
+}
+
+export async function updatePosicaoFiiById(
+  id: string,
+  patch: Database['public']['Tables']['tb_posicao_fiis']['Update'],
+): Promise<void> {
+  const consulta = 'tb_posicao_fiis.update'
+  const client = requireSupabase(consulta)
+  const { error } = await client.from('tb_posicao_fiis').update(patch).eq('col_id', id)
+  if (error) throw normalizeSupabaseError(consulta, error)
+}
+
+export async function updatePosicaoRendaFixaById(
+  id: string,
+  patch: Database['public']['Tables']['tb_posicao_renda_fixa']['Update'],
+): Promise<void> {
+  const consulta = 'tb_posicao_renda_fixa.update'
+  const client = requireSupabase(consulta)
+  const { error } = await client.from('tb_posicao_renda_fixa').update(patch).eq('col_id', id)
+  if (error) throw normalizeSupabaseError(consulta, error)
+}
+
+export async function updatePosicaoTesouroById(
+  id: string,
+  patch: Database['public']['Tables']['tb_posicao_tesouro']['Update'],
+): Promise<void> {
+  const consulta = 'tb_posicao_tesouro.update'
+  const client = requireSupabase(consulta)
+  const { error } = await client.from('tb_posicao_tesouro').update(patch).eq('col_id', id)
+  if (error) throw normalizeSupabaseError(consulta, error)
+}

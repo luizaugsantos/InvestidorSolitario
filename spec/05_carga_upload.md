@@ -3,7 +3,7 @@
 **Entrega:** verificação de dados existentes + importação de posição (RPC de truncate) e movimentações (upsert, multi-arquivo), parsing com diagnóstico, telas **Arquivos & Snapshots** e **Transações**, limpeza, backup e erros com **Detalhes técnicos**.
 
 ## 1. Invariantes
-**Verificar existência antes de importar.** Posição com dados → **truncate + insert via `fn_replace_position`**; vazia → insert. Snapshot append-only, **data = momento do upload**. Movimentação **upsert** pela chave de 5 campos; nunca duplicar/apagar ausentes. **Sem custos**; Valor ausente → Qtd×Preço. **Sem reconciliação**. Múltiplos arquivos por carga. Preferências por ativo sobrevivem ao truncate. Parsing **no cliente** (SheetJS). **Só usuário com e-mail confirmado e sessão ativa acessa estas telas.**
+**Verificar existência antes de importar.** Posição com dados → **truncate + insert via `fn_replace_position`**; vazia → insert. Snapshot append-only, **data = momento do upload**. Movimentação **upsert** pela chave de 5 campos; nunca duplicar/apagar ausentes. **Sem custos**; Valor ausente → Qtd×Preço. **Validação cruzada movimentação × posição ativa na aba Validação**. Múltiplos arquivos por carga. Preferências por ativo sobrevivem ao truncate. Parsing **no cliente** (SheetJS). **Só usuário com e-mail confirmado e sessão ativa acessa estas telas.**
 
 ## 2. Verificação e decisão de carga
 1. Contagem por tabela: `.select('col_id',{count:'exact',head:true})` (×4) ou RPC `fn_position_status()`.

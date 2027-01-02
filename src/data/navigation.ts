@@ -1,9 +1,9 @@
 /**
- * Árvore exata de navegação (§4.1 — 16 telas-folha).
- * Proibido criar grupo Análise Avançada ou telas fora desta árvore (§4.3).
+ * Árvore exata de navegação (§4.1 — 20 telas-folha).
+ * Proibido criar tela Série Histórica ou telas fora desta árvore (§4.3).
  */
 
-export type NavSectionKind = 'visual' | 'config'
+export type NavSectionKind = 'visual' | 'advanced' | 'config'
 
 export interface NavLeafItem {
   readonly id: string
@@ -70,6 +70,49 @@ export const VISUAL_ANALYSIS_ITEMS: readonly NavLeafItem[] = [
     descriptionKey: 'screens.outrosKpis.summary',
     section: 'visual',
     groupLabelKey: 'nav.groups.analisesVisuais',
+  },
+] as const
+
+export const ADVANCED_ANALYSIS_ITEMS: readonly NavLeafItem[] = [
+  {
+    id: 'preco-medio',
+    path: '/analise-avancada/preco-medio',
+    labelKey: 'nav.leaves.precoMedio',
+    descriptionKey: 'screens.precoMedio.summary',
+    section: 'advanced',
+    groupLabelKey: 'nav.groups.analiseAvancada',
+  },
+  {
+    id: 'renda-fixa-tesouro',
+    path: '/analise-avancada/renda-fixa-tesouro',
+    labelKey: 'nav.leaves.rendaFixaTesouro',
+    descriptionKey: 'screens.rendaFixaTesouro.summary',
+    section: 'advanced',
+    groupLabelKey: 'nav.groups.analiseAvancada',
+  },
+  {
+    id: 'prazos',
+    path: '/analise-avancada/prazos',
+    labelKey: 'nav.leaves.prazos',
+    descriptionKey: 'screens.prazos.summary',
+    section: 'advanced',
+    groupLabelKey: 'nav.groups.analiseAvancada',
+  },
+  {
+    id: 'renda-proventos',
+    path: '/analise-avancada/renda-proventos',
+    labelKey: 'nav.leaves.rendaProventos',
+    descriptionKey: 'screens.rendaProventos.summary',
+    section: 'advanced',
+    groupLabelKey: 'nav.groups.analiseAvancada',
+  },
+  {
+    id: 'risco-concentracao',
+    path: '/analise-avancada/risco-concentracao',
+    labelKey: 'nav.leaves.riscoConcentracao',
+    descriptionKey: 'screens.riscoConcentracao.summary',
+    section: 'advanced',
+    groupLabelKey: 'nav.groups.analiseAvancada',
   },
 ] as const
 
@@ -172,21 +215,13 @@ export const CONFIG_SUBGROUPS: readonly NavSubgroup[] = [
         groupLabelKey: 'nav.groups.configuracoes',
         subgroupLabelKey: 'nav.subgroups.preparacaoDados',
       },
-      {
-        id: 'serie-historica',
-        path: '/configuracoes/preparacao/serie-historica',
-        labelKey: 'nav.leaves.serieHistorica',
-        descriptionKey: 'screens.serieHistorica.summary',
-        section: 'config',
-        groupLabelKey: 'nav.groups.configuracoes',
-        subgroupLabelKey: 'nav.subgroups.preparacaoDados',
-      },
     ],
   },
 ] as const
 
 export const ALL_NAV_LEAVES: readonly NavLeafItem[] = [
   ...VISUAL_ANALYSIS_ITEMS,
+  ...ADVANCED_ANALYSIS_ITEMS,
   ...CONFIG_SUBGROUPS.flatMap((subgroup) => subgroup.items),
 ]
 

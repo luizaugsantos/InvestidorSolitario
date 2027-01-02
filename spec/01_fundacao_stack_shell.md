@@ -7,8 +7,8 @@
 - **Regra de Ouro nº 10: cadastro COM verificação de e-mail por link.** A conta só libera acesso após o clique no link recebido. Impacto maior nos Módulos 03 e 10.
 
 ## 1. Objetivo
-App web **InvestidorSolitario** para importar extrações da B3, consolidar a carteira e acompanhar progresso por **Análises Visuais** e **Configurações**, com DE PARA personalizável, filtros globais persistentes, multi-idioma, temas e Ajuda integrada.
-**Fora de escopo:** Análise Avançada (§4.3); rating externo; governança oficial B3; taxas de FII; APIs de mercado; cripto.
+App web **InvestidorSolitario** para importar extrações da B3, consolidar a carteira e acompanhar progresso por **Análises Visuais**, **Análise Avançada** e **Configurações**, com DE PARA personalizável, filtros globais persistentes, multi-idioma, temas e Ajuda integrada.
+**Fora de escopo:** rating externo; governança oficial B3; taxas de FII; APIs de mercado; cripto.
 
 ## 2. Stack obrigatória
 | Camada | Tecnologia | Custo |
@@ -34,7 +34,7 @@ App web **InvestidorSolitario** para importar extrações da B3, consolidar a ca
 2. **Carga verifica dados existentes**: posição com dados → **truncate + insert** (RPC atômica); vazia → insert.
 3. **Movimentação = upsert** por `Entrada/Saída + Data + Movimentação + Produto + Instituição`.
 4. **DE PARA = upsert** por chave: Ativos `Ticker + Produto + Empresa`; Instituições `Instituição`; Movimentações `Tipo + Movimentação`.
-5. **Sem validação cruzada movimentação × posição**.
+5. **Validação cruzada movimentação × posição ativa** na aba Validação, com correção manual de inconsistências.
 6. **Sem custos/emolumentos (N/A)** — usar `Quantidade × Preço` (ou Valor da Operação).
 7. **Proventos derivam das transações** (Categoria=Provento). Sem tabela própria.
 8. **DE PARA do usuário é a fonte de verdade**; alterou → recalcular tudo.
@@ -43,27 +43,29 @@ App web **InvestidorSolitario** para importar extrações da B3, consolidar a ca
 11. **Todo gráfico/KPI: Título + explicação em letra menor** (§5).
 12. Banco: `tb_*` / `col_*`, minúsculo com underline. **RLS obrigatória em todas as tabelas.**
 13. Dados B3/usuário **nunca traduzidos**.
-14. **Não existe Análise Avançada** (§4.3).
+14. **Análise Avançada** (5 telas) especificada no Módulo 11.
 15. **Sessão**: 30 min inatividade deslizante ou 7 dias com "Manter conectado"; **sessões antigas/sem versão atual descartadas** → novo login.
 16. **Falha de consulta** → aviso + **Detalhes técnicos** (consulta, código, mensagem). Nunca expor senha/token/chave de serviço.
 17. **Ajuda** acessível no login e dentro da plataforma (§4.4).
 18. **`service_role` nunca no frontend nem no repositório** — apenas em secrets das Edge Functions.
 
 ## 4. Navegação
-### 4.1 Árvore exata (16 telas-folha)
+### 4.1 Árvore exata (20 telas-folha)
 ```
 Análises Visuais
   ├ Visão Geral ├ Alocações ├ Liquidez ├ Ativos Agregados ├ Aportes & Lucro └ Outros KPIs
+Análise Avançada
+  ├ Preço Médio ├ Renda Fixa & Tesouro ├ Prazos ├ Renda & Proventos └ Risco & Concentração
 Configurações
   ├ Dados e Upload → Arquivos & Snapshots · Transações · Pendências DE PARA
   ├ De Para → Classificação dos Ativos · Instituições & Corretoras · Tipos de Movimentação
-  └ Preparação de Dados → Regras & Limpeza · Consolidação · Validação · Série Histórica
+  └ Preparação de Dados → Regras & Limpeza · Consolidação · Validação
 ```
 Telas de autenticação (fora da árvore): **Entrar**, **Criar conta**, **Aguardando confirmação**, **E-mail confirmado / Link inválido**, **Recuperar senha**.
 ### 4.2 Shell
-Grupos expansíveis; item ativo; breadcrumb; badge de pendências. **Barra de filtros** fixa nas Análises Visuais (oculta em Configurações). Cabeçalho: título + **Ajuda** + tema + idioma. Rodapé lateral: usuário, Backup, Sair, Excluir conta. Mobile ≤920px: sidebar off-canvas + scrim; breakpoints ~1200/920/560.
+No topo, logo abaixo do nome/logo da aplicação (**InvestidorSolitario**), exibir a assinatura em letras pequenas e em itálico **`Luiz Augusto(pretobdv)`**, com largura limitada a não ultrapassar a largura do nome da aplicação e usando as cores dos sub-menus. Grupos expansíveis com **destaque visual claro entre menu, sub-menu e sub-sub-menu** na barra lateral esquerda; item ativo; breadcrumb; badge de pendências. **Barra de filtros** fixa nas Análises Visuais e Análise Avançada (oculta em Configurações). Cabeçalho: título + **Ajuda** + tema + idioma. Rodapé lateral: usuário, Backup, Sair, Excluir conta (**na conta demo, ocultar Backup e Excluir conta**). Mobile ≤920px: sidebar off-canvas + scrim; breakpoints ~1200/920/560.
 ### 4.3 Proibido criar
-Grupo **Análise Avançada** e telas **Preço Médio, Renda Fixa & Tesouro, Prazos, Renda & Proventos, Risco & Concentração**; e os objetos: divergente de latente %, tabela de performance, tabela de marcação RF por título, cards por título de Tesouro, colunas de vencimento/ano, donut de faixas, tabela de títulos por prazo, cards de gaps, tabela de projeção de renda, heatmap de calendário, gráfico de simulação, barras por emissor, gauges FGC, matriz Custódia×Classe, donut de governança. Seus números vivem **só como KPIs agregados** em Outros KPIs.
+Tela **Série Histórica**; rating de crédito externo; governança oficial B3; taxas de FII; APIs de mercado; criptoativos.
 ### 4.4 Acesso à Ajuda
 Link **Ajuda** na tela de login (e nas telas de cadastro/confirmação) + botão **Ajuda** no cabeçalho. Abre em **overlay** (não cria item na árvore). Funciona sem login, no idioma e tema ativos. Conteúdo no Módulo 10.
 
@@ -74,12 +76,12 @@ Textos canônicos pt-BR: Patrimônio → "Total dos valores dos ativos em cartei
 ## 6. Precisão e Ordenação
 **Engine trabalha em centavos inteiros**. Repositório converte `numeric` do Postgres (vem como **string**) → centavos. PM/PU 8 casas internas; exibição 2 (PU de CDB 8). Qtd: Ações/FIIs inteiras, **Tesouro 2 casas**, CDB conforme arquivo. Percentuais 2 casas (1 em chips). Tolerância **R$ 0,02**. Datas ISO. **Ordem de eventos: data → ticker alfabético → ordem do arquivo.**
 
-## 7. Design System
-Escuro: fundo `#05100c`/`#081711`; superfícies `#0d211a`/`#122b22`/`#17372b`; linhas `#1e4034`/`#2c5c49`; texto `#e9f6ef`/`#9bbcae`/`#6d8f80`.
-Claro: fundo `#f3efe6`/`#eae5d9`; superfícies `#fffdf8`/`#f6f2e9`/`#ede7da`; linhas `#e0d8c6`/`#c9bfa8`; texto `#14231c`/`#5b6f63`.
-Acentos: `--c1` esmeralda (ganho/Ações/primário), `--c2` dourado (Tesouro/alerta/**filtro ativo**), `--c3` ciano (RF/info), `--c4` violeta (FIIs), `--c5` coral (perda/destrutivo), `--c6` lima, `--c7` laranja, `--c8` teal. Contraste **AA**.
+## 7. Design System — Fintech Moderna (Slate + Esmeralda)
+Claro (padrão): fundo principal (Canvas) `#F8FAFC`; sidebar `#F1F5F9`; cards `#FFFFFF`; bordas (1px) `#E2E8F0`; texto principal `#0F172A` / secundário `#475569`; destaque/positivo (`--c1` esmeralda) `#059669`; secundário Aportes/RF (`--c3`) `#2563EB`.
+Escuro: fundo principal (Canvas) `#0B0F19`; sidebar `#111827`; cards `#151D2E`; bordas (1px) `#263147`; texto principal `#F8FAFC` / secundário `#94A3B8`; destaque/positivo (`--c1` esmeralda) `#10B981`; secundário Aportes/RF (`--c3`) `#38BDF8`.
+Acentos: `--c1` esmeralda (`#059669` claro / `#10B981` escuro — ganho/Ações/primário), `--c2` dourado (Tesouro/alerta/**filtro ativo**), `--c3` azul/ciano (`#2563EB` claro / `#38BDF8` escuro — Aportes/RF/info), `--c4` violeta (FIIs), `--c5` coral (perda/destrutivo), `--c6` lima, `--c7` laranja, `--c8` teal. Contraste **AA**.
 Tipografia: **Space Grotesk** (display), **Inter** (corpo), **IBM Plex Mono** (números). Marca exibida como **InvestidorSolitario**.
-Componentes: botão, input/select, switch, slider, badge, chip, card título+explicação, KPI, tabela sticky/ordenável, tabs, modal, drawer, toast com Desfazer, dropzone, popover, gauge, empty-state, nota de metodologia, **overlay de Ajuda**, **bloco Detalhes técnicos**.
+Componentes: botão, input/select, switch, slider, badge, chip, card título+explicação, KPI, tabela sticky/ordenável, tabs, modal, drawer, toast com Desfazer, dropzone, popover, gauge, empty-state, nota de metodologia, **overlay de Ajuda**, **bloco Detalhes técnicos**. **Quadros de KPIs e botões** devem possuir sombra elevada com efeito flutuante (adaptada aos temas Claro e Escuro).
 Gráficos: donut com legenda, barras horizontais, colunas verticais, linhas multi-série — recebem dados **já filtrados**. `prefers-reduced-motion` respeitado.
 
 ## 8. Setup do repositório
@@ -106,4 +108,4 @@ Validar localmente antes do próximo módulo. Pedir tipos TS, sem `any` em contr
 Responsivo; acessível (foco, teclado, Esc, `lang`); recálculo imediato com dezenas de milhares de transações; debounce; RLS + hashes; i18n sem hardcoded; moeda BRL.
 
 ## 11. Aceite do Módulo
-1. `npm run dev` abre sem erro e **sem tela em branco**; título e marca mostram **InvestidorSolitario**. 2. Árvore = §4.1 (16 folhas), sem Análise Avançada. 3. Barra de filtros nas Visuais, oculta em Configurações. 4. **Ajuda** no login e no cabeçalho abrindo overlay. 5. Dois temas com contraste AA. 6. HashRouter + `base` corretos. 7. `.env.local` fora do Git; nenhuma chave de serviço no código. 8. Erro proposital → card + navegação + diagnóstico. 9. Mobile ok.
+1. `npm run dev` abre sem erro e **sem tela em branco**; título e marca mostram **InvestidorSolitario**. 2. Árvore = §4.1 (20 folhas), com Análise Avançada e sem Série Histórica. 3. Barra de filtros nas Análises Visuais e Avançada, oculta em Configurações. 4. **Ajuda** no login e no cabeçalho abrindo overlay. 5. Dois temas com contraste AA. 6. HashRouter + `base` corretos. 7. `.env.local` fora do Git; nenhuma chave de serviço no código. 8. Erro proposital → card + navegação + diagnóstico. 9. Mobile ok.

@@ -1,4 +1,12 @@
-# Módulo 10 — Documentação (Ajuda), Deploy no GitHub Pages e Aceite Final
+4_tema_idioma.md
+
+Incluiu Análise Avançada e cinco sub-abas nos namespaces i18n.
+Manteve apenas Série Histórica fora dos namespaces de tradução.
+
+06_depara_pendencias.md
+
+Exibiu apenas valores distintos nas pendências de DE PARA.
+Adicionou descrição e tooltip para Caixa, Qtde, PM e IR.# Módulo 10 — Documentação (Ajuda), Deploy no GitHub Pages e Aceite Final
 **Base:** v4.1 · **Parte 10/10** · **Dependências:** Módulos 01–09.
 **Entrega:** Ajuda com o conteúdo abaixo (incluindo a confirmação de e-mail), pipeline de deploy e verificação final integrada.
 
@@ -61,6 +69,13 @@ A **barra de filtros** fica no topo das telas de análise. Escolha **Ano**, **M�
 - **Ativos Agregados**: sua lista de ativos, com **PM**, preço, valor e peso. Clique numa linha para ver os **detalhes**.
 - **Aportes & Lucro**: quanto você **comprou**, quanto **recebeu** e quanto **lucrou**.
 - **Outros KPIs**: só números, sem gráficos. Mude as **Premissas** no topo para simular.
+
+### Análise Avançada
+- **Preço Médio**: rentabilidade latente por ativo, custo, realizado e não realizado.
+- **Renda Fixa & Tesouro**: marcação MTM/CURVA/FECHAMENTO, `%DI` editável, carry, alíquota implícita e CAGR do Tesouro.
+- **Prazos**: duration, vencimentos por ano, faixas, fluxo projetado e alertas de **gaps**.
+- **Renda & Proventos**: DY, YoC, calendário de 12 meses e simulação de reinvestimento.
+- **Risco & Concentração**: HHI, concentração por emissor, gauges **FGC**, custódia por classe e governança ON/PN/UNIT.
 
 ### Configurações
 - **Transações**: veja, crie, edite e apague lançamentos.
@@ -137,4 +152,4 @@ Testar no celular; conferir no DevTools que **nenhuma chave de serviço** aparec
 1. **Ajuda** abre pelo login/cadastro/confirmação e pelo cabeçalho, sem login, com o texto do §2 (negrito nos botões/gráficos) e o nome **InvestidorSolitario**. 2. Sumário e busca funcionam; fecha por X/scrim/Esc sem perder estado. 3. Nos 3 idiomas e 2 temas. 4. Push em `main` publica no Pages. 5. **Cadastro → e-mail → link → acesso** funciona **no site publicado**, não só local. 6. Bundle sem `service_role`.
 
 ## 5. Aceite Final Integrado
-1. Árvore só com **Análises Visuais** (6 sub-abas) e **Configurações** (3 grupos); **sem Análise Avançada**; nenhum objeto proibido. 2. Marca e título mostram **InvestidorSolitario** em toda a UI, e-mails e backup. 3. **Cadastro NÃO entra no sistema**: cai em Aguardando confirmação; perfil criado por trigger. 4. **Login antes de confirmar é bloqueado** com oferta de reenvio. 5. **Clicar no link libera o acesso**; `?code=` removido da URL; `col_verificado_em` gravado. 6. Link expirado/inválido → tela de erro com Reenviar; cooldown de 60 s respeitado. 7. Recuperação em 3 etapas ok; reuso das 3 últimas bloqueado. 8. **Sessão 30 min renovável / 7 dias com Manter conectado; sessão antiga descartada exige novo login**. 9. Tema/idioma no login, persistem, sem flash; pt-BR padrão; dados originais; R$. 10. **Posição vazia → insert; com dados → truncate + recarga** via RPC atômica. 11. Fixture movimentação → 8 eventos corretos; **reimportar → 0 novos, 8 atualizados**; alterar 1 Valor → só ela atualiza. 12. **DE PARA Ativos**: mesmo Ticker+Produto+Empresa → atualiza; Empresa diferente → insere. 13. Multi-arquivo com diagnóstico e importação única. 14. Layout divergente → bloqueio listando cabeçalhos. 15. Totais: 17.791,78 / 24.838,32 / 1.861,23 / 27.596,37 / **PT 72.087,70**. 16. Filtros restringem **tudo**, inclusive Outros KPIs; persistem reload/relogin. 17. Alvos/banda/premissas/%DI ao vivo; toggle liquidez sobrevive à carga; toggle Tesouro líquido afeta tudo. 18. DE PARA alterado reflete imediatamente; Restaurar padrão substitui; Aplicar sugestões zera a fila. 19. Identidade do lucro ✓; Renda 12m igual nas duas telas. 20. Limpezas com confirmação+Desfazer preservam DE PARA/preferências; excluir conta apaga tudo. 21. **Erro mostra Detalhes técnicos** (consulta, código, mensagem) + Tentar novamente + Copiar detalhes, sem dados sensíveis. 22. **RLS**: usuário A não acessa dados do B. 23. Evolução ≥2 snapshots → 3 séries + Dietz; drawer, drag, visões salvas, lote com undo, backup ok. 24. **Ajuda** acessível no login e na plataforma; app publicado funcionando no desktop e no mobile; sem tela em branco; AA nos 2 temas.
+1. Árvore com **Análises Visuais** (6 sub-abas), **Análise Avançada** (5 sub-abas) e **Configurações** (3 grupos, sem Série Histórica). 2. Marca e título mostram **InvestidorSolitario** em toda a UI, e-mails e backup. 3. **Cadastro NÃO entra no sistema**: cai em Aguardando confirmação; perfil criado por trigger. 4. **Login antes de confirmar é bloqueado** com oferta de reenvio. 5. **Clicar no link libera o acesso**; `?code=` removido da URL; `col_verificado_em` gravado. 6. Link expirado/inválido → tela de erro com Reenviar; cooldown de 60 s respeitado. 7. Recuperação em 3 etapas ok; reuso das 3 últimas bloqueado. 8. **Sessão 30 min renovável / 7 dias com Manter conectado; sessão antiga descartada exige novo login**. 9. Tema/idioma no login, persistem, sem flash; pt-BR padrão; dados originais; R$. 10. **Posição vazia → insert; com dados → truncate + recarga** via RPC atômica. 11. Fixture movimentação → 8 eventos corretos; **reimportar → 0 novos, 8 atualizados**; alterar 1 Valor → só ela atualiza. 12. **DE PARA Ativos**: mesmo Ticker+Produto+Empresa → atualiza; Empresa diferente → insere. 13. Multi-arquivo com diagnóstico e importação única. 14. Layout divergente → bloqueio listando cabeçalhos. 15. Totais: 17.791,78 / 24.838,32 / 1.861,23 / 27.596,37 / **PT 72.087,70**. 16. Filtros restringem **tudo**, inclusive Outros KPIs; persistem reload/relogin. 17. Alvos/banda/premissas/%DI ao vivo; toggle liquidez sobrevive à carga; toggle Tesouro líquido afeta tudo. 18. DE PARA alterado reflete imediatamente; Restaurar padrão substitui; Aplicar sugestões zera a fila. 19. Identidade do lucro ✓; Renda 12m igual nas duas telas. 20. Limpezas com confirmação+Desfazer preservam DE PARA/preferências; excluir conta apaga tudo. 21. **Erro mostra Detalhes técnicos** (consulta, código, mensagem) + Tentar novamente + Copiar detalhes, sem dados sensíveis. 22. **RLS**: usuário A não acessa dados do B. 23. Evolução ≥2 snapshots → 3 séries + Dietz; drawer, drag, visões salvas, lote com undo, backup ok. 24. **Ajuda** acessível no login e na plataforma; app publicado funcionando no desktop e no mobile; sem tela em branco; AA nos 2 temas.
