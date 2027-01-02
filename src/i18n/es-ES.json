@@ -292,7 +292,9 @@
     "pending": {
       "title": "Confirme su correo",
       "body": "Enviamos un enlace a su correo. Haga clic para habilitar el acceso.",
-      "validity": "El enlace es válido por 24 horas. Revise también la carpeta de spam.",
+      "spamTitle": "¿No encuentra el correo en su bandeja de entrada?",
+      "spamBody": "Revise también la carpeta de spam o correo no deseado.",
+      "validity": "El enlace es válido por 24 horas.",
       "registeredEmailLabel": "Correo registrado",
       "resendEmailLabel": "Correo para reenvío",
       "cooldown_one": "Espere {{count}}s para reenviar.",

@@ -104,14 +104,22 @@ export async function listTransacoes(): Promise<TransacaoDomain[]> {
 
 /**
  * Upsert de transações por `(col_usuario_id, col_chave_hash)` em lotes de 500 (§6 e §10).
+ * Deduplica por `col_chave_hash` (última ocorrência vence) para evitar erro do Postgres
+ * "ON CONFLICT DO UPDATE command cannot affect row a second time" em arquivos múltiplos ou linhas repetidas.
  */
 export async function upsertTransacoes(rows: readonly TransacaoInsert[]): Promise<number> {
   if (rows.length === 0) return 0
   const consulta = 'tb_transacoes.upsert'
   const client = requireSupabase(consulta)
 
+  const dedupedMap = new Map<string, TransacaoInsert>()
+  for (const row of rows) {
+    dedupedMap.set(row.col_chave_hash, row)
+  }
+  const dedupedRows = Array.from(dedupedMap.values())
+
   let processed = 0
-  for (const batch of chunkArray(rows)) {
+  for (const batch of chunkArray(dedupedRows, 500)) {
     const { error } = await client.from('tb_transacoes').upsert(batch, {
       onConflict: 'col_usuario_id,col_chave_hash',
     })
@@ -122,6 +130,9 @@ export async function upsertTransacoes(rows: readonly TransacaoInsert[]): Promis
   return processed
 }
 
+// Lote de 80 hashes SHA-256 (~5 KB na query string GET) para nunca exceder limite HTTP 414/400
+const HASH_LOOKUP_BATCH_SIZE = 80
+
 export async function findExistingTransactionHashes(
   hashes: readonly string[],
 ): Promise<Set<string>> {
@@ -130,7 +141,8 @@ export async function findExistingTransactionHashes(
   const consulta = 'tb_transacoes.select_hashes'
   const client = requireSupabase(consulta)
 
-  for (const batch of chunkArray(hashes)) {
+  const uniqueHashes = Array.from(new Set(hashes))
+  for (const batch of chunkArray(uniqueHashes, HASH_LOOKUP_BATCH_SIZE)) {
     const { data, error } = await client
       .from('tb_transacoes')
       .select('col_chave_hash')

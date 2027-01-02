@@ -745,6 +745,26 @@ export function AwaitingConfirmationScreen() {
         </label>
       ) : null}
 
+      <div
+        className="card"
+        role="status"
+        style={{
+          padding: 12,
+          borderColor: 'var(--c2)',
+          background: 'var(--c2-bg)',
+          display: 'flex',
+          alignItems: 'flex-start',
+          gap: 10,
+          fontSize: 13,
+        }}
+      >
+        <AlertTriangle size={16} style={{ color: 'var(--c2)', flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
+        <div>
+          <strong>{t('auth.pending.spamTitle')}</strong>
+          <p style={{ marginTop: 2, color: 'var(--text-1)' }}>{t('auth.pending.spamBody')}</p>
+        </div>
+      </div>
+
       <p style={{ fontSize: 13, color: 'var(--text-2)' }}>{t('auth.pending.validity')}</p>
       <p style={{ fontSize: 12, color: 'var(--text-3)' }}>
         No celular ou app instalado (PWA/APK): se o link abrir no navegador, basta confirmar por lá

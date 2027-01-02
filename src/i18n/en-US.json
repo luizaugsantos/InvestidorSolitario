@@ -292,7 +292,9 @@
     "pending": {
       "title": "Confirm your e-mail",
       "body": "We sent a link to your e-mail. Click it to unlock access.",
-      "validity": "The link is valid for 24 hours. Please also check your spam folder.",
+      "spamTitle": "Can't find the e-mail in your inbox?",
+      "spamBody": "Please also check your spam or junk folder.",
+      "validity": "The link is valid for 24 hours.",
       "registeredEmailLabel": "Registered e-mail",
       "resendEmailLabel": "E-mail to resend",
       "cooldown_one": "Wait {{count}}s to resend.",

@@ -17,7 +17,8 @@ export const supabase: SupabaseClient<Database> | null =
     ? createClient<Database>(supabaseUrl, supabaseAnonKey, {
         auth: {
           flowType: 'pkce',
-          detectSessionInUrl: true,
+          // Desativado para evitar consumo duplicado do ?code= (processPkceCallbackBeforeRouter é o único consumidor)
+          detectSessionInUrl: false,
           persistSession: true,
           autoRefreshToken: true,
         },

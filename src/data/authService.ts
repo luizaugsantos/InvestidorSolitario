@@ -336,7 +336,17 @@ export async function processPkceCallbackBeforeRouter(): Promise<PkceBootResult>
     const { data, error } = await client.auth.exchangeCodeForSession(code)
     cleanUrl()
 
-    if (error || !data.user) {
+    let confirmedUser: User | null = !error && data.user ? data.user : null
+
+    // Se o código já tiver sido trocado em uma chamada concorrente/restaurada, verifica se já há sessão confirmada
+    if (!confirmedUser) {
+      const { data: sessionData } = await client.auth.getSession()
+      if (sessionData.session?.user?.email_confirmed_at) {
+        confirmedUser = sessionData.session.user
+      }
+    }
+
+    if (!confirmedUser) {
       return {
         status: 'error',
         error: normalizeSupabaseError('auth.exchangeCodeForSession', error),
@@ -351,7 +361,7 @@ export async function processPkceCallbackBeforeRouter(): Promise<PkceBootResult>
 
     clearPendingEmail()
     initSessionMetadata(false)
-    return { status: 'confirmed', user: data.user }
+    return { status: 'confirmed', user: confirmedUser }
   } catch (err) {
     cleanUrl()
     return {

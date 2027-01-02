@@ -292,7 +292,9 @@
     "pending": {
       "title": "Confirme seu e-mail",
       "body": "Enviamos um link para o seu e-mail. Clique nele para liberar o acesso.",
-      "validity": "O link vale por 24 horas. Verifique também o spam.",
+      "spamTitle": "Não encontrou o e-mail na caixa de entrada?",
+      "spamBody": "Valide também a caixa de spam ou lixo eletrônico do seu e-mail.",
+      "validity": "O link vale por 24 horas.",
       "registeredEmailLabel": "E-mail cadastrado",
       "resendEmailLabel": "E-mail para reenvio",
       "cooldown_one": "Aguarde {{count}}s para reenviar.",

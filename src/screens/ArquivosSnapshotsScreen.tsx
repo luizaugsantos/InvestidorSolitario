@@ -88,6 +88,13 @@ export function ArquivosSnapshotsScreen() {
       )
 
       const added: QueuedFileItem[] = []
+      const queuedHashes = new Set<string>()
+      for (const qItem of queue) {
+        if (qItem.parsed.kind === 'transactions') {
+          for (const r of qItem.parsed.rows) queuedHashes.add(r.chaveHash)
+        }
+      }
+
       for (const file of files) {
         const buffer = await file.arrayBuffer()
         const parsed = await parseB3Workbook(buffer, file.name)
@@ -113,9 +120,19 @@ export function ArquivosSnapshotsScreen() {
           let newCount = 0
           let updateCount = 0
           const unmatched = new Set<string>()
+          const seenInThisFile = new Set<string>()
           for (const row of parsed.rows) {
-            if (existingSet.has(row.chaveHash)) updateCount++
-            else newCount++
+            if (
+              existingSet.has(row.chaveHash) ||
+              queuedHashes.has(row.chaveHash) ||
+              seenInThisFile.has(row.chaveHash)
+            ) {
+              updateCount++
+            } else {
+              newCount++
+            }
+            seenInThisFile.add(row.chaveHash)
+            queuedHashes.add(row.chaveHash)
             const mk = `${normalizeKey(row.entradaSaida)}|${normalizeKey(row.movimentacao)}`
             if (!movSet.has(mk)) unmatched.add(`${row.entradaSaida} · ${row.movimentacao}`)
           }
@@ -185,34 +202,38 @@ export function ArquivosSnapshotsScreen() {
         )
       }
 
-      for (const item of txItems) {
-        const rows = item.parsed.rows.map((r) => {
-          const rule = movMap.get(`${normalizeKey(r.entradaSaida)}|${normalizeKey(r.movimentacao)}`)
-          return {
-            col_usuario_id: user.id,
-            col_entrada_saida: r.entradaSaida,
-            col_data: r.data,
-            col_movimentacao: r.movimentacao,
-            col_produto: r.produto,
-            col_instituicao: r.instituicao,
-            col_codigo_negociacao: r.codigoNegociacao,
-            col_quantidade: r.quantidade,
-            col_preco: r.preco,
-            col_valor: r.valor,
-            col_chave_normalizada: r.chaveNormalizada,
-            col_chave_hash: r.chaveHash,
-            col_ticker: r.ticker,
-            col_depara_movimentacao_id: rule?.col_id ?? null,
-            col_categoria: rule?.col_categoria ?? null,
-            col_afeta_caixa: rule?.col_afeta_caixa ?? null,
-            col_afeta_qtde: rule?.col_afeta_qtde ?? null,
-            col_afeta_pm: rule?.col_afeta_pm ?? null,
-            col_afeta_ir: rule?.col_afeta_ir ?? null,
-            col_pendente: !rule,
-            col_arquivo_origem: r.arquivoOrigem,
-          }
-        })
-        await upsertTransacoes(rows)
+      if (txItems.length > 0) {
+        const allTxRows = txItems.flatMap((item) =>
+          item.parsed.rows.map((r) => {
+            const rule = movMap.get(
+              `${normalizeKey(r.entradaSaida)}|${normalizeKey(r.movimentacao)}`,
+            )
+            return {
+              col_usuario_id: user.id,
+              col_entrada_saida: r.entradaSaida,
+              col_data: r.data,
+              col_movimentacao: r.movimentacao,
+              col_produto: r.produto,
+              col_instituicao: r.instituicao,
+              col_codigo_negociacao: r.codigoNegociacao,
+              col_quantidade: r.quantidade,
+              col_preco: r.preco,
+              col_valor: r.valor,
+              col_chave_normalizada: r.chaveNormalizada,
+              col_chave_hash: r.chaveHash,
+              col_ticker: r.ticker,
+              col_depara_movimentacao_id: rule?.col_id ?? null,
+              col_categoria: rule?.col_categoria ?? null,
+              col_afeta_caixa: rule?.col_afeta_caixa ?? null,
+              col_afeta_qtde: rule?.col_afeta_qtde ?? null,
+              col_afeta_pm: rule?.col_afeta_pm ?? null,
+              col_afeta_ir: rule?.col_afeta_ir ?? null,
+              col_pendente: !rule,
+              col_arquivo_origem: r.arquivoOrigem,
+            }
+          }),
+        )
+        await upsertTransacoes(allTxRows)
       }
 
       setQueue([])
