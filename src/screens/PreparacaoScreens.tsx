@@ -222,6 +222,7 @@ interface EditablePositionDraft {
   readonly sourceTable: 'cross' | 'line'
   readonly inconsistencyShort: string
   readonly inconsistencyDetail: string
+  readonly qtdMovimentacoes?: number
   readonly produto: string
   readonly instituicao: string
   readonly codigo: string
@@ -277,6 +278,7 @@ export function ValidacaoScreen() {
     inconsistencyDetail: string,
     rowId?: string,
     tickerFallback?: string,
+    qtdMovimentacoes?: number,
   ) => {
     setError(null)
     if (classe === 'Ações') {
@@ -290,6 +292,7 @@ export function ValidacaoScreen() {
         sourceTable,
         inconsistencyShort,
         inconsistencyDetail,
+        qtdMovimentacoes,
         produto: found.produto,
         instituicao: found.instituicao,
         codigo: found.codigoNegociacao,
@@ -310,6 +313,7 @@ export function ValidacaoScreen() {
         sourceTable,
         inconsistencyShort,
         inconsistencyDetail,
+        qtdMovimentacoes,
         produto: found.produto,
         instituicao: found.instituicao,
         codigo: found.codigoNegociacao,
@@ -331,6 +335,7 @@ export function ValidacaoScreen() {
         sourceTable,
         inconsistencyShort,
         inconsistencyDetail,
+        qtdMovimentacoes,
         produto: found.produto,
         instituicao: found.instituicao,
         codigo: found.codigo ?? '',
@@ -352,6 +357,7 @@ export function ValidacaoScreen() {
         sourceTable,
         inconsistencyShort,
         inconsistencyDetail,
+        qtdMovimentacoes,
         produto: found.produto,
         instituicao: found.instituicao,
         codigo: found.codigoIsin ?? '',
@@ -549,6 +555,7 @@ export function ValidacaoScreen() {
                                 nokDetail,
                                 undefined,
                                 r.ticker,
+                                r.qtdMovimentacoes,
                               )
                             }
                           >
@@ -649,7 +656,9 @@ export function ValidacaoScreen() {
           <div className="overlay-panel" style={{ maxWidth: 520 }} onClick={(e) => e.stopPropagation()}>
             <div className="overlay-header">
               <h2 style={{ fontSize: 16 }}>
-                Ajuste manual ({draft.classe} · {draft.codigo || draft.produto})
+                {draft.sourceTable === 'cross'
+                  ? `Editar — Validação cruzada (${draft.codigo || draft.produto})`
+                  : `Editar — Conferência linha a linha (${draft.codigo || draft.produto})`}
               </h2>
               <button
                 type="button"
@@ -681,83 +690,203 @@ export function ValidacaoScreen() {
                 <span style={{ color: 'var(--text-1)' }}>{draft.inconsistencyDetail}</span>
               </div>
 
-              <label className="field">
-                <span className="field-label">Produto</span>
-                <input
-                  className="input"
-                  value={draft.produto}
-                  onChange={(e) => setDraft({ ...draft, produto: e.target.value })}
-                  required
-                />
-              </label>
+              {draft.sourceTable === 'cross' ? (
+                <>
+                  {/* Campos com os mesmos nomes das colunas de "Validação cruzada — Movimentação × Posição" */}
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                    <label className="field">
+                      <span className="field-label">Classe</span>
+                      <input className="input" value={draft.classe} readOnly disabled />
+                    </label>
+                    <label className="field">
+                      <span className="field-label">Ticker</span>
+                      <input
+                        className="input mono"
+                        value={draft.codigo}
+                        onChange={(e) => setDraft({ ...draft, codigo: e.target.value })}
+                      />
+                    </label>
+                  </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-                <label className="field">
-                  <span className="field-label">Código / Ticker / ISIN</span>
-                  <input
-                    className="input mono"
-                    value={draft.codigo}
-                    onChange={(e) => setDraft({ ...draft, codigo: e.target.value })}
-                  />
-                </label>
-                <label className="field">
-                  <span className="field-label">Instituição</span>
-                  <input
-                    className="input"
-                    value={draft.instituicao}
-                    onChange={(e) => setDraft({ ...draft, instituicao: e.target.value })}
-                    required
-                  />
-                </label>
-              </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+                    <label className="field">
+                      <span className="field-label">Qtd Posição</span>
+                      <input
+                        className="input mono"
+                        value={draft.quantidade}
+                        onChange={(e) => setDraft({ ...draft, quantidade: e.target.value })}
+                        required
+                      />
+                    </label>
+                    <label className="field">
+                      <span className="field-label">Qtd Movimentações</span>
+                      <input
+                        className="input mono"
+                        value={String(draft.qtdMovimentacoes ?? 0)}
+                        readOnly
+                        disabled
+                      />
+                    </label>
+                    <label className="field">
+                      <span className="field-label">Δ Qtd</span>
+                      <input
+                        className="input mono"
+                        value={String(
+                          Number((parseNum(draft.quantidade) - (draft.qtdMovimentacoes ?? 0)).toFixed(6)),
+                        )}
+                        readOnly
+                        disabled
+                      />
+                    </label>
+                  </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
-                <label className="field">
-                  <span className="field-label">Quantidade</span>
-                  <input
-                    className="input mono"
-                    value={draft.quantidade}
-                    onChange={(e) => setDraft({ ...draft, quantidade: e.target.value })}
-                    required
-                  />
-                </label>
-                <label className="field">
-                  <span className="field-label">Qtd Disponível</span>
-                  <input
-                    className="input mono"
-                    value={draft.quantidadeDisponivel}
-                    onChange={(e) => setDraft({ ...draft, quantidadeDisponivel: e.target.value })}
-                  />
-                </label>
-                <label className="field">
-                  <span className="field-label">Qtd Indisponível</span>
-                  <input
-                    className="input mono"
-                    value={draft.quantidadeIndisponivel}
-                    onChange={(e) => setDraft({ ...draft, quantidadeIndisponivel: e.target.value })}
-                  />
-                </label>
-              </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                    <label className="field">
+                      <span className="field-label">Valor Posição</span>
+                      <input
+                        className="input mono"
+                        value={draft.valorPrincipal}
+                        onChange={(e) => setDraft({ ...draft, valorPrincipal: e.target.value })}
+                        required
+                      />
+                    </label>
+                    <label className="field">
+                      <span className="field-label">Preço / PU</span>
+                      <input
+                        className="input mono"
+                        value={draft.preco}
+                        onChange={(e) => setDraft({ ...draft, preco: e.target.value })}
+                      />
+                    </label>
+                  </div>
+                </>
+              ) : (
+                <>
+                  {/* Campos com os mesmos nomes das colunas de "Conferência linha a linha (Qtd × Preço)" */}
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                    <label className="field">
+                      <span className="field-label">Classe</span>
+                      <input className="input" value={draft.classe} readOnly disabled />
+                    </label>
+                    <label className="field">
+                      <span className="field-label">Ticker</span>
+                      <input
+                        className="input mono"
+                        value={draft.codigo}
+                        onChange={(e) => setDraft({ ...draft, codigo: e.target.value })}
+                      />
+                    </label>
+                  </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-                <label className="field">
-                  <span className="field-label">Preço / PU</span>
-                  <input
-                    className="input mono"
-                    value={draft.preco}
-                    onChange={(e) => setDraft({ ...draft, preco: e.target.value })}
-                  />
-                </label>
-                <label className="field">
-                  <span className="field-label">Valor Atualizado / Utilizado (R$)</span>
-                  <input
-                    className="input mono"
-                    value={draft.valorPrincipal}
-                    onChange={(e) => setDraft({ ...draft, valorPrincipal: e.target.value })}
-                    required
-                  />
-                </label>
-              </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                    <label className="field">
+                      <span className="field-label">Qtd</span>
+                      <input
+                        className="input mono"
+                        value={draft.quantidade}
+                        onChange={(e) => setDraft({ ...draft, quantidade: e.target.value })}
+                        required
+                      />
+                    </label>
+                    <label className="field">
+                      <span className="field-label">Preço</span>
+                      <input
+                        className="input mono"
+                        value={draft.preco}
+                        onChange={(e) => setDraft({ ...draft, preco: e.target.value })}
+                      />
+                    </label>
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+                    <label className="field">
+                      <span className="field-label">Esperado</span>
+                      <input
+                        className="input mono"
+                        value={formatCentsBRL(
+                          Math.round(parseNum(draft.quantidade) * parseNum(draft.preco) * 100),
+                          language,
+                        )}
+                        readOnly
+                        disabled
+                      />
+                    </label>
+                    <label className="field">
+                      <span className="field-label">Informado</span>
+                      <input
+                        className="input mono"
+                        value={draft.valorPrincipal}
+                        onChange={(e) => setDraft({ ...draft, valorPrincipal: e.target.value })}
+                        required
+                      />
+                    </label>
+                    <label className="field">
+                      <span className="field-label">Δ</span>
+                      <input
+                        className="input mono"
+                        value={formatCentsBRL(
+                          Math.round(
+                            (parseNum(draft.valorPrincipal) -
+                              parseNum(draft.quantidade) * parseNum(draft.preco)) *
+                              100,
+                          ),
+                          language,
+                        )}
+                        readOnly
+                        disabled
+                      />
+                    </label>
+                  </div>
+                </>
+              )}
+
+              <details style={{ fontSize: 12, color: 'var(--text-2)' }}>
+                <summary style={{ cursor: 'pointer', fontWeight: 600, marginBottom: 8 }}>
+                  Campos complementares (Produto, Instituição, Disponível/Indisponível)
+                </summary>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                    <label className="field">
+                      <span className="field-label">Produto</span>
+                      <input
+                        className="input"
+                        value={draft.produto}
+                        onChange={(e) => setDraft({ ...draft, produto: e.target.value })}
+                        required
+                      />
+                    </label>
+                    <label className="field">
+                      <span className="field-label">Instituição</span>
+                      <input
+                        className="input"
+                        value={draft.instituicao}
+                        onChange={(e) => setDraft({ ...draft, instituicao: e.target.value })}
+                        required
+                      />
+                    </label>
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                    <label className="field">
+                      <span className="field-label">Qtd Disponível</span>
+                      <input
+                        className="input mono"
+                        value={draft.quantidadeDisponivel}
+                        onChange={(e) => setDraft({ ...draft, quantidadeDisponivel: e.target.value })}
+                      />
+                    </label>
+                    <label className="field">
+                      <span className="field-label">Qtd Indisponível</span>
+                      <input
+                        className="input mono"
+                        value={draft.quantidadeIndisponivel}
+                        onChange={(e) =>
+                          setDraft({ ...draft, quantidadeIndisponivel: e.target.value })
+                        }
+                      />
+                    </label>
+                  </div>
+                </div>
+              </details>
 
               {draft.classe === 'Tesouro' ? (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>

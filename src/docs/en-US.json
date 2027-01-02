@@ -102,6 +102,14 @@
       ]
     },
     {
+      "id": "celular-pwa-apk",
+      "title": "Mobile & App (PWA / Android)",
+      "paragraphs": [
+        "You can install **InvestidorSolitario** on your phone from the browser using **Add to Home Screen** / **Install app** (full-screen PWA).",
+        "Your account is shared across desktop and mobile. If the e-mail confirmation link opens in the browser, confirm it there and return to the app to sign in."
+      ]
+    },
+    {
       "id": "duvidas-rapidas",
       "title": "Quick FAQ",
       "paragraphs": [

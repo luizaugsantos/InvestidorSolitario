@@ -118,7 +118,7 @@ export function AppShell() {
             </span>
             <span className="brand-text">
               <span className="brand-name">{t('app.name')}</span>
-              <span className="brand-signature">Luiz Augusto(pretobdv)</span>
+              <span className="brand-signature">Luiz Augusto ( pretobdv )</span>
             </span>
           </div>
           <button

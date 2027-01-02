@@ -1,12 +1,4 @@
-4_tema_idioma.md
-
-Incluiu Análise Avançada e cinco sub-abas nos namespaces i18n.
-Manteve apenas Série Histórica fora dos namespaces de tradução.
-
-06_depara_pendencias.md
-
-Exibiu apenas valores distintos nas pendências de DE PARA.
-Adicionou descrição e tooltip para Caixa, Qtde, PM e IR.# Módulo 10 — Documentação (Ajuda), Deploy no GitHub Pages e Aceite Final
+# Módulo 10 — Documentação (Ajuda), Deploy no GitHub Pages e Aceite Final
 **Base:** v4.1 · **Parte 10/10** · **Dependências:** Módulos 01–09.
 **Entrega:** Ajuda com o conteúdo abaixo (incluindo a confirmação de e-mail), pipeline de deploy e verificação final integrada.
 
@@ -147,6 +139,9 @@ jobs:
 ### 3.5 Ativar e conferir
 **Settings → Pages → Source: GitHub Actions**. URL: `https://luizaugsantos.github.io/InvestidorSolitario/`.
 Testar no celular; conferir no DevTools que **nenhuma chave de serviço** aparece no bundle; **fazer um cadastro real em produção e clicar no link do e-mail**.
+### 3.6 Distribuição Mobile (PWA e APK)
+- **PWA instalável** (manifest, ícones e Service Worker): seguir **Módulo 12** (`12_responsividade_mobile_pwa.md`).
+- **Build do `.apk` Android** (PWABuilder/TWA ou Capacitor + `assetlinks.json`): seguir **Módulo 13** (`13_empacotamento_android_apk.md`). Distribuição direta do APK é gratuita; Play Store custa taxa única de US$ 25.
 
 ## 4. Aceite do Módulo
 1. **Ajuda** abre pelo login/cadastro/confirmação e pelo cabeçalho, sem login, com o texto do §2 (negrito nos botões/gráficos) e o nome **InvestidorSolitario**. 2. Sumário e busca funcionam; fecha por X/scrim/Esc sem perder estado. 3. Nos 3 idiomas e 2 temas. 4. Push em `main` publica no Pages. 5. **Cadastro → e-mail → link → acesso** funciona **no site publicado**, não só local. 6. Bundle sem `service_role`.

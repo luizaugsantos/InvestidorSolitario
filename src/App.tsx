@@ -115,7 +115,7 @@ export function App() {
               </span>
               <span className="brand-text">
                 <span className="brand-name">{t('app.name')}</span>
-                <span className="brand-signature">Luiz Augusto(pretobdv)</span>
+                <span className="brand-signature">Luiz Augusto ( pretobdv )</span>
               </span>
             </div>
             <p style={{ fontSize: 13, color: 'var(--text-2)' }}>{t('app.validatingSession')}</p>

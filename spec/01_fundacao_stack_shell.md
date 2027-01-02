@@ -63,7 +63,7 @@ Configurações
 ```
 Telas de autenticação (fora da árvore): **Entrar**, **Criar conta**, **Aguardando confirmação**, **E-mail confirmado / Link inválido**, **Recuperar senha**.
 ### 4.2 Shell
-No topo, logo abaixo do nome/logo da aplicação (**InvestidorSolitario**), exibir a assinatura em letras pequenas e em itálico **`Luiz Augusto(pretobdv)`**, com largura limitada a não ultrapassar a largura do nome da aplicação e usando as cores dos sub-menus. Grupos expansíveis com **destaque visual claro entre menu, sub-menu e sub-sub-menu** na barra lateral esquerda; item ativo; breadcrumb; badge de pendências. **Barra de filtros** fixa nas Análises Visuais e Análise Avançada (oculta em Configurações). Cabeçalho: título + **Ajuda** + tema + idioma. Rodapé lateral: usuário, Backup, Sair, Excluir conta (**na conta demo, ocultar Backup e Excluir conta**). Mobile ≤920px: sidebar off-canvas + scrim; breakpoints ~1200/920/560.
+No topo, logo abaixo do nome/logo da aplicação (**InvestidorSolitario**), exibir a assinatura em letras pequenas e em itálico **`Luiz Augusto ( pretobdv )`**, com largura limitada a não ultrapassar a largura do nome da aplicação e usando as cores dos sub-menus. Grupos expansíveis com **destaque visual claro entre menu, sub-menu e sub-sub-menu** na barra lateral esquerda; item ativo; breadcrumb; badge de pendências. **Barra de filtros** fixa nas Análises Visuais e Análise Avançada (oculta em Configurações). Cabeçalho: título + **Ajuda** + tema + idioma. Rodapé lateral: usuário, Backup, Sair, Excluir conta (**na conta demo, ocultar Backup e Excluir conta**). Mobile ≤920px: sidebar off-canvas + scrim; breakpoints ~1200/920/560.
 ### 4.3 Proibido criar
 Tela **Série Histórica**; rating de crédito externo; governança oficial B3; taxas de FII; APIs de mercado; criptoativos.
 ### 4.4 Acesso à Ajuda
@@ -105,7 +105,7 @@ Prompt padrão: *"Implemente o Módulo NN deste documento no projeto InvestidorS
 Validar localmente antes do próximo módulo. Pedir tipos TS, sem `any` em contratos de dados, e testes dos cálculos com os fixtures.
 
 ## 10. Não-Funcionais
-Responsivo; acessível (foco, teclado, Esc, `lang`); recálculo imediato com dezenas de milhares de transações; debounce; RLS + hashes; i18n sem hardcoded; moeda BRL.
+Responsivo (mobile + PWA detalhados no Módulo 12, incluindo `manifest.webmanifest`, ícones e Service Worker); acessível (foco, teclado, Esc, `lang`); recálculo imediato com dezenas de milhares de transações; debounce; RLS + hashes; i18n sem hardcoded; moeda BRL. Empacotamento Android `.apk` especificado no Módulo 13.
 
 ## 11. Aceite do Módulo
 1. `npm run dev` abre sem erro e **sem tela em branco**; título e marca mostram **InvestidorSolitario**. 2. Árvore = §4.1 (20 folhas), com Análise Avançada e sem Série Histórica. 3. Barra de filtros nas Análises Visuais e Avançada, oculta em Configurações. 4. **Ajuda** no login e no cabeçalho abrindo overlay. 5. Dois temas com contraste AA. 6. HashRouter + `base` corretos. 7. `.env.local` fora do Git; nenhuma chave de serviço no código. 8. Erro proposital → card + navegação + diagnóstico. 9. Mobile ok.

@@ -92,6 +92,14 @@
       ]
     },
     {
+      "id": "celular-pwa-apk",
+      "title": "Celular y App (PWA / Android)",
+      "paragraphs": [
+        "Puede instalar **InvestidorSolitario** en su celular desde el navegador con **Agregar a la pantalla principal** / **Instalar app** (PWA en pantalla completa).",
+        "Su cuenta es la misma en computadora y celular. Si el enlace de confirmación se abre en el navegador, confírmelo allí y vuelva a la app para ingresar."
+      ]
+    },
+    {
       "id": "duvidas-rapidas",
       "title": "Dudas rápidas",
       "paragraphs": [

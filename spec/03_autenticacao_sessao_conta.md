@@ -71,6 +71,7 @@ O link do e-mail volta para a **raiz do app com `?code=...`** (por isso `emailRe
 3. Se houver `error`/`error_code` (ex.: `otp_expired`, `access_denied`) → tela **Link inválido ou expirado** com **Reenviar link** e **Voltar ao login**.
 4. Sem `code` nem `error` → fluxo normal (sessão existente ou login).
 **Nunca** deixar o `code` na URL após o processamento. Não processar o mesmo `code` duas vezes (guardar flag em `sessionStorage`).
+**Mobile / APK (Módulos 12 e 13):** no PWA/TWA (mesma origem + `assetlinks.json`), o link abre diretamente o app instalado; no Capacitor, configurar **Android App Links** (deep link) para trazer o clique de volta ao app, mantendo o fallback simples (confirmar no navegador e retornar ao app para entrar).
 
 ## 6. Política de sessão
 - Chaves locais com prefixo **`investidorsolitario.`**: `.sessao.versao`, `.ultimo_uso`, `.manter`, `.expira_absoluta`.

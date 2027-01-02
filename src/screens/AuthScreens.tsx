@@ -103,7 +103,7 @@ function AuthLayout({
           </span>
           <span className="brand-text">
             <span className="brand-name">{t('app.name')}</span>
-            <span className="brand-signature">Luiz Augusto(pretobdv)</span>
+            <span className="brand-signature">Luiz Augusto ( pretobdv )</span>
           </span>
         </div>
 
@@ -746,6 +746,10 @@ export function AwaitingConfirmationScreen() {
       ) : null}
 
       <p style={{ fontSize: 13, color: 'var(--text-2)' }}>{t('auth.pending.validity')}</p>
+      <p style={{ fontSize: 12, color: 'var(--text-3)' }}>
+        No celular ou app instalado (PWA/APK): se o link abrir no navegador, basta confirmar por lá
+        e voltar ao app para entrar com a mesma conta.
+      </p>
 
       {error ? (
         <div className="error-card" style={{ padding: 14 }} role="alert">
