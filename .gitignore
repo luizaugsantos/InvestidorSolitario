@@ -17,8 +17,9 @@ dist-ssr
 .env.local
 .env.*.local
 
-# Local notes
+# Local notes & specs
 Anotações.txt
+spec/
 
 # Editor directories and files
 .vscode/*

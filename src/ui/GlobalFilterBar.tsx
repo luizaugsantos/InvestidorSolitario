@@ -1,4 +1,13 @@
-import { Bookmark, Filter, RotateCcw, SlidersHorizontal, Trash2, X } from 'lucide-react'
+import {
+  Bookmark,
+  ChevronDown,
+  ChevronUp,
+  Filter,
+  RotateCcw,
+  SlidersHorizontal,
+  Trash2,
+  X,
+} from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '../data/authStore'
@@ -30,6 +39,7 @@ export function GlobalFilterBar() {
   const removeSavedView = usePortfolioStore((s) => s.removeSavedView)
 
   const [allModalOpen, setAllModalOpen] = useState(false)
+  const [mobileExpanded, setMobileExpanded] = useState(false)
   const [viewName, setViewName] = useState('')
 
   useEffect(() => {
@@ -169,123 +179,152 @@ export function GlobalFilterBar() {
         role="region"
         aria-label={t('filters.ariaLabel')}
       >
-        <div className="filter-group">
-          <Filter
-            size={14}
-            style={{ color: activeCount > 0 ? 'var(--c2)' : 'var(--text-3)' }}
-            aria-hidden="true"
-          />
+        {/* Resumo compacto colapsável no mobile (<= 768px — Módulo 12 §2.1) */}
+        <div className="filter-mobile-bar">
+          <button
+            type="button"
+            className="btn btn-sm filter-mobile-toggle"
+            onClick={() => setMobileExpanded((v) => !v)}
+            aria-expanded={mobileExpanded}
+          >
+            <Filter
+              size={14}
+              style={{ color: activeCount > 0 ? 'var(--c2)' : 'var(--text-3)' }}
+              aria-hidden="true"
+            />
+            <span>
+              {activeCount > 0 ? `Filtros (${activeCount} ativos)` : 'Filtros'}
+            </span>
+            {mobileExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          </button>
+
           {activeCount > 0 ? (
-            <span className="badge badge-warning">Filtrado · {activeCount}</span>
+            <button type="button" className="btn btn-sm" onClick={handleReset}>
+              <RotateCcw size={13} aria-hidden="true" />
+              Limpar
+            </button>
           ) : null}
         </div>
 
-        {/* Ano */}
-        <select
-          className="select select-sm"
-          aria-label="Ano"
-          value={filters.years[0] ?? ''}
-          onChange={(e) =>
-            setFilterScope({ years: e.target.value ? [e.target.value] : [] }, user?.id)
-          }
-          style={filters.years.length > 0 ? { borderColor: 'var(--c2)' } : undefined}
-        >
-          <option value="">Ano: Todos</option>
-          {options.years.map((y) => (
-            <option key={y} value={y}>
-              {y}
-            </option>
-          ))}
-        </select>
+        <div className={`filter-bar-controls${mobileExpanded ? ' open' : ''}`}>
+          <div className="filter-group filter-desktop-badge">
+            <Filter
+              size={14}
+              style={{ color: activeCount > 0 ? 'var(--c2)' : 'var(--text-3)' }}
+              aria-hidden="true"
+            />
+            {activeCount > 0 ? (
+              <span className="badge badge-warning">Filtrado · {activeCount}</span>
+            ) : null}
+          </div>
 
-        {/* Classe */}
-        <select
-          className="select select-sm"
-          aria-label={t('filters.assetClass')}
-          value={filters.classes[0] ?? ''}
-          onChange={(e) =>
-            setFilterScope(
-              {
-                classes: e.target.value ? [e.target.value as AssetClassCanonical] : [],
-              },
-              user?.id,
-            )
-          }
-          style={filters.classes.length > 0 ? { borderColor: 'var(--c2)' } : undefined}
-        >
-          <option value="">{t('filters.classes.all')}</option>
-          <option value="Ações">Ações</option>
-          <option value="FIIs">FIIs</option>
-          <option value="Renda Fixa">Renda Fixa</option>
-          <option value="Tesouro">Tesouro</option>
-        </select>
+          {/* Ano */}
+          <select
+            className="select select-sm"
+            aria-label="Ano"
+            value={filters.years[0] ?? ''}
+            onChange={(e) =>
+              setFilterScope({ years: e.target.value ? [e.target.value] : [] }, user?.id)
+            }
+            style={filters.years.length > 0 ? { borderColor: 'var(--c2)' } : undefined}
+          >
+            <option value="">Ano: Todos</option>
+            {options.years.map((y) => (
+              <option key={y} value={y}>
+                {y}
+              </option>
+            ))}
+          </select>
 
-        {/* Corretora */}
-        <select
-          className="select select-sm"
-          aria-label="Corretora"
-          value={filters.brokers[0] ?? ''}
-          onChange={(e) =>
-            setFilterScope({ brokers: e.target.value ? [e.target.value] : [] }, user?.id)
-          }
-          style={filters.brokers.length > 0 ? { borderColor: 'var(--c2)' } : undefined}
-        >
-          <option value="">Corretora: Todas</option>
-          {options.brokers.map((b) => (
-            <option key={b} value={b}>
-              {b}
-            </option>
-          ))}
-        </select>
+          {/* Classe */}
+          <select
+            className="select select-sm"
+            aria-label={t('filters.assetClass')}
+            value={filters.classes[0] ?? ''}
+            onChange={(e) =>
+              setFilterScope(
+                {
+                  classes: e.target.value ? [e.target.value as AssetClassCanonical] : [],
+                },
+                user?.id,
+              )
+            }
+            style={filters.classes.length > 0 ? { borderColor: 'var(--c2)' } : undefined}
+          >
+            <option value="">{t('filters.classes.all')}</option>
+            <option value="Ações">Ações</option>
+            <option value="FIIs">FIIs</option>
+            <option value="Renda Fixa">Renda Fixa</option>
+            <option value="Tesouro">Tesouro</option>
+          </select>
 
-        {/* Setor */}
-        <select
-          className="select select-sm"
-          aria-label="Setor"
-          value={filters.sectors[0] ?? ''}
-          onChange={(e) =>
-            setFilterScope({ sectors: e.target.value ? [e.target.value] : [] }, user?.id)
-          }
-          style={filters.sectors.length > 0 ? { borderColor: 'var(--c2)' } : undefined}
-        >
-          <option value="">Setor: Todos</option>
-          {options.sectors.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
+          {/* Corretora */}
+          <select
+            className="select select-sm"
+            aria-label="Corretora"
+            value={filters.brokers[0] ?? ''}
+            onChange={(e) =>
+              setFilterScope({ brokers: e.target.value ? [e.target.value] : [] }, user?.id)
+            }
+            style={filters.brokers.length > 0 ? { borderColor: 'var(--c2)' } : undefined}
+          >
+            <option value="">Corretora: Todas</option>
+            {options.brokers.map((b) => (
+              <option key={b} value={b}>
+                {b}
+              </option>
+            ))}
+          </select>
 
-        {/* Busca */}
-        <input
-          type="search"
-          className="input input-sm"
-          value={filters.search}
-          onChange={(e) => setFilterScope({ search: e.target.value }, user?.id)}
-          placeholder={t('filters.searchPlaceholder')}
-          aria-label={t('filters.searchPlaceholder')}
-          style={{
-            minWidth: 160,
-            borderColor: filters.search.trim() !== '' ? 'var(--c2)' : undefined,
-          }}
-        />
+          {/* Setor */}
+          <select
+            className="select select-sm"
+            aria-label="Setor"
+            value={filters.sectors[0] ?? ''}
+            onChange={(e) =>
+              setFilterScope({ sectors: e.target.value ? [e.target.value] : [] }, user?.id)
+            }
+            style={filters.sectors.length > 0 ? { borderColor: 'var(--c2)' } : undefined}
+          >
+            <option value="">Setor: Todos</option>
+            {options.sectors.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
 
-        {/* Modal Todos os filtros + Visões salvas */}
-        <button
-          type="button"
-          className="btn btn-sm"
-          onClick={() => setAllModalOpen(true)}
-        >
-          <SlidersHorizontal size={13} aria-hidden="true" />
-          Todos os filtros
-        </button>
+          {/* Busca */}
+          <input
+            type="search"
+            className="input input-sm"
+            value={filters.search}
+            onChange={(e) => setFilterScope({ search: e.target.value }, user?.id)}
+            placeholder={t('filters.searchPlaceholder')}
+            aria-label={t('filters.searchPlaceholder')}
+            style={{
+              minWidth: 160,
+              borderColor: filters.search.trim() !== '' ? 'var(--c2)' : undefined,
+            }}
+          />
 
-        {activeCount > 0 ? (
-          <button type="button" className="btn btn-sm" onClick={handleReset}>
-            <RotateCcw size={13} aria-hidden="true" />
-            Limpar todos
+          {/* Modal Todos os filtros + Visões salvas */}
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => setAllModalOpen(true)}
+          >
+            <SlidersHorizontal size={13} aria-hidden="true" />
+            Todos os filtros
           </button>
-        ) : null}
+
+          {activeCount > 0 ? (
+            <button type="button" className="btn btn-sm" onClick={handleReset}>
+              <RotateCcw size={13} aria-hidden="true" />
+              Limpar todos
+            </button>
+          ) : null}
+        </div>
 
         {/* Chips âmbar removíveis */}
         {activeChips.length > 0 ? (

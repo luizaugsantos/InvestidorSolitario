@@ -6,6 +6,7 @@
   display: flex;
   min-height: 100vh;
   background: var(--bg-0);
+  overflow-x: clip;
 }
 
 /* ---------- Sidebar ---------- */
@@ -310,6 +311,19 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
+}
+
+.offline-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: var(--c2-bg);
+  border-bottom: 1px solid var(--c2);
+  color: var(--c2);
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
 .app-header {
@@ -366,7 +380,7 @@
   flex-shrink: 0;
 }
 
-/* ---------- Global Filter Bar (only in Análises Visuais) ---------- */
+/* ---------- Global Filter Bar (Análises Visuais & Avançada) ---------- */
 .filter-bar {
   position: sticky;
   top: var(--header-height);
@@ -378,6 +392,22 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+}
+
+.filter-mobile-bar {
+  display: none;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.filter-bar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
 }
 
 .filter-bar-active {
@@ -401,7 +431,7 @@
 /* ---------- Content ---------- */
 .app-content {
   flex: 1;
-  padding: 20px;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -507,12 +537,60 @@
   }
 }
 
+@media (max-width: 768px) {
+  .filter-mobile-bar {
+    display: flex;
+  }
+
+  .filter-desktop-badge {
+    display: none;
+  }
+
+  .filter-bar-controls {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding-top: 6px;
+  }
+
+  .filter-bar-controls.open {
+    display: flex;
+  }
+
+  .filter-bar-controls .select,
+  .filter-bar-controls .input,
+  .filter-bar-controls .btn {
+    width: 100%;
+    min-width: 0 !important;
+  }
+}
+
 @media (max-width: 560px) {
+  .app-header {
+    padding: env(safe-area-inset-top, 0px) 12px 0;
+  }
+
+  .app-content {
+    padding: 12px 12px calc(16px + env(safe-area-inset-bottom, 0px));
+    gap: 14px;
+  }
+
+  .sidebar-footer {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .nav-group-btn,
+  .nav-subgroup-btn,
+  .nav-link {
+    min-height: 44px;
+  }
+
   .header-actions .btn-label-hide-sm {
     display: none;
   }
 
   .auth-topbar {
-    padding: 0 14px;
+    padding: env(safe-area-inset-top, 0px) 14px 0;
   }
 }

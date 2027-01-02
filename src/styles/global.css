@@ -514,7 +514,9 @@ textarea {
 /* ---------- Data Table ---------- */
 .table-wrap {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--line-1);
   border-radius: var(--radius-md);
   background: var(--surface-1);
@@ -578,23 +580,58 @@ textarea {
   font-size: 13px;
 }
 
-/* ---------- Breakpoints (~1200 / 920 / 560) ---------- */
+/* ---------- Breakpoints (~1200 / 920 / 560 — Módulo 12 §2) ---------- */
 @media (max-width: 1200px) {
   .kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 
 @media (max-width: 560px) {
   .kpi-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
   }
 
   .card {
     padding: 14px;
   }
 
+  .btn,
+  .input,
+  .select {
+    min-height: 44px;
+  }
+
+  .btn-icon {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .chip {
+    min-height: 36px;
+  }
+
   .overlay-backdrop {
-    padding: 10px;
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .overlay-panel {
+    max-width: 100vw;
+    max-height: 92vh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .overlay-body {
+    padding: 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .toast-region {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    max-width: none;
   }
 }

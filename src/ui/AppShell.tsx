@@ -12,6 +12,7 @@ import {
   SlidersHorizontal,
   Trash2,
   TrendingUp,
+  WifiOff,
   X,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -48,7 +49,21 @@ export function AppShell() {
   const authProfile = useAuthStore((s) => s.profile)
   const logout = useAuthStore((s) => s.logout)
   const [deleteModalOpen, setDeleteModalOpen] = useState(false)
+  const [isOnline, setIsOnline] = useState(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine : true,
+  )
   const isDemoUser = (authUser?.email ?? '').toLowerCase() === 'demo@b3.app'
+
+  useEffect(() => {
+    const onOnline = () => setIsOnline(true)
+    const onOffline = () => setIsOnline(false)
+    window.addEventListener('online', onOnline)
+    window.addEventListener('offline', onOffline)
+    return () => {
+      window.removeEventListener('online', onOnline)
+      window.removeEventListener('offline', onOffline)
+    }
+  }, [])
 
   const loadedForUserId = usePortfolioStore((s) => s.loadedForUserId)
   const loadForUser = usePortfolioStore((s) => s.loadForUser)
@@ -379,6 +394,16 @@ export function AppShell() {
             <PreferencesControls />
           </div>
         </header>
+
+        {!isOnline ? (
+          <div className="offline-banner" role="status">
+            <WifiOff size={15} aria-hidden="true" />
+            <span>
+              Sem conexão com a internet. Os dados já carregados permanecem visíveis; novas
+              sincronizações exigem conexão.
+            </span>
+          </div>
+        ) : null}
 
         {showFilterBar ? <GlobalFilterBar /> : null}
 
